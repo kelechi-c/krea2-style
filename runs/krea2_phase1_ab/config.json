@@ -1,0 +1,223 @@
+{
+  "training": {
+    "seed": 12031203,
+    "resolution": 768,
+    "text_max_length": 512,
+    "csd_min": 0.35,
+    "smoke_steps": 10,
+    "steps": 1200,
+    "batch_size": 4,
+    "grad_accum": 2,
+    "lr": 0.0003,
+    "warmup": 100,
+    "weight_decay": 0.01,
+    "logit_mean": 0.0,
+    "logit_std": 1.0,
+    "style_dropout": 0.1,
+    "report_every": 100,
+    "inference_steps": 28,
+    "guidance": 3.5
+  },
+  "provider": "Modal H100!",
+  "dataset": "tensorkelechi/krea2-style-refs",
+  "dataset_revision": "92f770d82c446be254329bb402a151de94db5fad",
+  "raw_model": "krea/Krea-2-Raw",
+  "raw_revision": "6b0ece7fffb640c5e3bcbe0a7f10f66b8e60a603",
+  "quantization": null,
+  "model_dtype": "bfloat16",
+  "native_rmsnorm_scale_dtype": "float32",
+  "cartridge_dtype": "float32",
+  "stats_dtype": "float32",
+  "packages": {
+    "torch": "2.15.0",
+    "diffusers": "0.43.0",
+    "transformers": "5.24.1",
+    "modal": "1.5.5"
+  },
+  "model_source_sha256": "567d29fc86e78b24001818b7e3c59a6e07d2e4d170ec8d3503db1f7c69ec6d9c",
+  "manifest_sha256": {
+    "metadata.jsonl": "39f5910d581b0b9743403e93356b2e886688a61ed366547d57d893320fdc334b",
+    "pairs_train.jsonl": "2e474d4d3b995f0a5aed05c758e45a357635384af98b9bfb506733815803c120",
+    "pairs_eval.jsonl": "6dda5c003b80b0e8f385457cc1e80f75ce78fc0a85825f3d31b6b7a9f5daf36e"
+  },
+  "train_filter": {
+    "input_pairs": 1560,
+    "kept_pairs": 1312,
+    "input_styles": 78,
+    "kept_styles": 70,
+    "kept_images": 338
+  },
+  "training_seed_policy": "same draw, noise, sigma and dropout per arm per microbatch",
+  "loss": "unweighted flow matching mse",
+  "optimizer": "fused AdamW",
+  "lr_schedule": "linear warmup then cosine",
+  "train_validation": "all 144 held-out directed pairs, fixed flow draws",
+  "encoder": "CSD768 -> LayerNorm -> MLP256 -> 64D; 8 token expansion shared shape and init",
+  "arm_a": "native GQA with read-only side K/V attention; per-block additive learned scalar",
+  "arm_b": "two 2560-D bases per token, learned per-channel 12-tap modulation and learned sigmoid tap scale, concatenated before native txtfusion; scale-dependent style-key attention prior",
+  "inference_backend": "clean BF16 Diffusers Raw components, precomputed frozen text fusion and native SDPA",
+  "latency_scope": "cached-condition batch-one render including cartridge, DiT and VAE; excludes disk and judges",
+  "winner_rule": "highest mean CSD among trained arms; lower DINO, higher CLIP-T, lower latency break ties",
+  "strength_scales": [
+    0.0,
+    0.5,
+    1.0,
+    1.5
+  ],
+  "eval_pairs": [
+    {
+      "split": "eval",
+      "style_id": "s04_h3_sunlit_storybook_gouache",
+      "ref_image_id": "s04_h3_sunlit_storybook_gouache__a04_koi_lilypond",
+      "target_image_id": "s04_h3_sunlit_storybook_gouache__p04_fencing_athlete",
+      "ref_file_name": "images/eval/s04_h3_sunlit_storybook_gouache__a04_koi_lilypond.png",
+      "target_file_name": "images/eval/s04_h3_sunlit_storybook_gouache__p04_fencing_athlete.png",
+      "seed": 67514232,
+      "ref_family": "animal_creature",
+      "target_family": "portrait_person",
+      "style_name": "Sunlit Storybook Gouache"
+    },
+    {
+      "split": "eval",
+      "style_id": "s10_illuminated_vellum_miniature",
+      "ref_image_id": "s10_illuminated_vellum_miniature__i02_glass_conservatory",
+      "target_image_id": "s10_illuminated_vellum_miniature__a02_octopus_tidepool",
+      "ref_file_name": "images/eval/s10_illuminated_vellum_miniature__i02_glass_conservatory.png",
+      "target_file_name": "images/eval/s10_illuminated_vellum_miniature__a02_octopus_tidepool.png",
+      "seed": 307968117,
+      "ref_family": "architecture_interior",
+      "target_family": "animal_creature",
+      "style_name": "Illuminated Vellum Manuscript"
+    },
+    {
+      "split": "eval",
+      "style_id": "s17_swiss_international_poster",
+      "ref_image_id": "s17_swiss_international_poster__u01_tram_rain_crossing",
+      "target_image_id": "s17_swiss_international_poster__o01_brass_samovar_figs",
+      "ref_file_name": "images/eval/s17_swiss_international_poster__u01_tram_rain_crossing.png",
+      "target_file_name": "images/eval/s17_swiss_international_poster__o01_brass_samovar_figs.png",
+      "seed": 828968554,
+      "ref_family": "street_vehicle_urban",
+      "target_family": "still_life_object",
+      "style_name": "Swiss International Typographic Grid"
+    },
+    {
+      "split": "eval",
+      "style_id": "s20_three_plate_letterpress",
+      "ref_image_id": "s20_three_plate_letterpress__p05_beekeeper_orchard",
+      "target_image_id": "s20_three_plate_letterpress__o04_violin_sheet_music",
+      "ref_file_name": "images/eval/s20_three_plate_letterpress__p05_beekeeper_orchard.png",
+      "target_file_name": "images/eval/s20_three_plate_letterpress__o04_violin_sheet_music.png",
+      "seed": 1034471717,
+      "ref_family": "portrait_person",
+      "target_family": "still_life_object",
+      "style_name": "Overprinted Woodtype Letterpress"
+    },
+    {
+      "split": "eval",
+      "style_id": "s25_sumi_e_zen_ink_wash",
+      "ref_image_id": "s25_sumi_e_zen_ink_wash__i03_moroccan_courtyard",
+      "target_image_id": "s25_sumi_e_zen_ink_wash__a01_red_fox_snow",
+      "ref_file_name": "images/eval/s25_sumi_e_zen_ink_wash__i03_moroccan_courtyard.png",
+      "target_file_name": "images/eval/s25_sumi_e_zen_ink_wash__a01_red_fox_snow.png",
+      "seed": 145537090,
+      "ref_family": "architecture_interior",
+      "target_family": "animal_creature",
+      "style_name": "Monochrome Sumi-e Zen Ink Wash"
+    },
+    {
+      "split": "eval",
+      "style_id": "s33_h3_retro_citypop_cel",
+      "ref_image_id": "s33_h3_retro_citypop_cel__p01_ceramicist_workshop",
+      "target_image_id": "s33_h3_retro_citypop_cel__l02_terraced_rice_paddies",
+      "ref_file_name": "images/eval/s33_h3_retro_citypop_cel__p01_ceramicist_workshop.png",
+      "target_file_name": "images/eval/s33_h3_retro_citypop_cel__l02_terraced_rice_paddies.png",
+      "seed": 482223477,
+      "ref_family": "portrait_person",
+      "target_family": "landscape_environment",
+      "style_name": "1980s City-Pop Cel Animation"
+    },
+    {
+      "split": "eval",
+      "style_id": "s35_european_ligne_claire",
+      "ref_image_id": "s35_european_ligne_claire__p03_subway_reader",
+      "target_image_id": "s35_european_ligne_claire__a03_barn_owl_rafters",
+      "ref_file_name": "images/eval/s35_european_ligne_claire__p03_subway_reader.png",
+      "target_file_name": "images/eval/s35_european_ligne_claire__a03_barn_owl_rafters.png",
+      "seed": 806234390,
+      "ref_family": "portrait_person",
+      "target_family": "animal_creature",
+      "style_name": "Franco-Belgian Ligne Claire"
+    },
+    {
+      "split": "eval",
+      "style_id": "s43_cut_paper_shadowbox_diorama",
+      "ref_image_id": "s43_cut_paper_shadowbox_diorama__u05_elevated_train_overpass",
+      "target_image_id": "s43_cut_paper_shadowbox_diorama__a06_chameleon_branch",
+      "ref_file_name": "images/eval/s43_cut_paper_shadowbox_diorama__u05_elevated_train_overpass.png",
+      "target_file_name": "images/eval/s43_cut_paper_shadowbox_diorama__a06_chameleon_branch.png",
+      "seed": 1106932559,
+      "ref_family": "street_vehicle_urban",
+      "target_family": "animal_creature",
+      "style_name": "Layered Cut-Paper Diorama"
+    },
+    {
+      "split": "eval",
+      "style_id": "s52_kodak_aerochrome_infrared",
+      "ref_image_id": "s52_kodak_aerochrome_infrared__l06_cypress_tuscany_ridge",
+      "target_image_id": "s52_kodak_aerochrome_infrared__o06_clockmaker_gears_tray",
+      "ref_file_name": "images/eval/s52_kodak_aerochrome_infrared__l06_cypress_tuscany_ridge.png",
+      "target_file_name": "images/eval/s52_kodak_aerochrome_infrared__o06_clockmaker_gears_tray.png",
+      "seed": 1371904254,
+      "ref_family": "landscape_environment",
+      "target_family": "still_life_object",
+      "style_name": "Infrared Aerochrome False-Color"
+    },
+    {
+      "split": "eval",
+      "style_id": "s63_cyanotype_sun_photogram",
+      "ref_image_id": "s63_cyanotype_sun_photogram__l07_mangrove_estuary_mist",
+      "target_image_id": "s63_cyanotype_sun_photogram__i07_bakery_counter_morning",
+      "ref_file_name": "images/eval/s63_cyanotype_sun_photogram__l07_mangrove_estuary_mist.png",
+      "target_file_name": "images/eval/s63_cyanotype_sun_photogram__i07_bakery_counter_morning.png",
+      "seed": 865335639,
+      "ref_family": "landscape_environment",
+      "target_family": "architecture_interior",
+      "style_name": "Solarized Cyanotype Photogram"
+    },
+    {
+      "split": "eval",
+      "style_id": "s74_dithered_32bit_lowpoly",
+      "ref_image_id": "s74_dithered_32bit_lowpoly__p08_fisherman_harbor",
+      "target_image_id": "s74_dithered_32bit_lowpoly__i08_cliffside_chapel",
+      "ref_file_name": "images/eval/s74_dithered_32bit_lowpoly__p08_fisherman_harbor.png",
+      "target_file_name": "images/eval/s74_dithered_32bit_lowpoly__i08_cliffside_chapel.png",
+      "seed": 1155635011,
+      "ref_family": "portrait_person",
+      "target_family": "architecture_interior",
+      "style_name": "Dithered 32-Bit Low-Poly"
+    },
+    {
+      "split": "eval",
+      "style_id": "s89_highkey_overexposed_minimal",
+      "ref_image_id": "s89_highkey_overexposed_minimal__a08_heron_marsh",
+      "target_image_id": "s89_highkey_overexposed_minimal__o08_espresso_moka_breakfast",
+      "ref_file_name": "images/eval/s89_highkey_overexposed_minimal__a08_heron_marsh.png",
+      "target_file_name": "images/eval/s89_highkey_overexposed_minimal__o08_espresso_moka_breakfast.png",
+      "seed": 1832056989,
+      "ref_family": "animal_creature",
+      "target_family": "still_life_object",
+      "style_name": "High-Key Japanese Pale Photography"
+    }
+  ],
+  "dial_styles": [
+    "s04_h3_sunlit_storybook_gouache",
+    "s33_h3_retro_citypop_cel",
+    "s89_highkey_overexposed_minimal"
+  ],
+  "judges": {
+    "csd": "tomg-group-umd/CSD-ViT-L",
+    "dino": "facebook/dinov2-base",
+    "clip_t": "openai/clip-vit-large-patch14"
+  }
+}

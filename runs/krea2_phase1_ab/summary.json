@@ -1,0 +1,571 @@
+{
+  "status": "complete",
+  "metrics": {
+    "base_no_style": {
+      "csd": 0.12627823961277804,
+      "dino_leakage": 0.036572499666363,
+      "clip_t": 0.30428899576266605,
+      "latency_s": 7.311809471249994
+    },
+    "slot_a_painter_gates": {
+      "csd": 0.1794171299164494,
+      "dino_leakage": 0.04388644794623057,
+      "clip_t": 0.293833260734876,
+      "latency_s": 7.413482217833345
+    },
+    "slot_b_pre_txtfusion": {
+      "csd": 0.29833637612561387,
+      "dino_leakage": 0.07295609389742215,
+      "clip_t": 0.28071389844020206,
+      "latency_s": 7.291971078250015
+    }
+  },
+  "winner": "slot_b_pre_txtfusion",
+  "filter": {
+    "input_pairs": 1560,
+    "kept_pairs": 1312,
+    "input_styles": 78,
+    "kept_styles": 70,
+    "kept_images": 338
+  },
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "training": {
+    "slot_a_painter_gates": {
+      "arm": "slot_a_painter_gates",
+      "params": 1067868,
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "history": [
+        {
+          "step": 100,
+          "train_loss": 0.10624413251876831,
+          "val_loss": 0.09999491274356842,
+          "lr": 0.0003,
+          "train_s": 346.598995145,
+          "optimizer_s_per_step": 3.46598995145,
+          "grad_norm": 0.0038808526005595922
+        },
+        {
+          "step": 200,
+          "train_loss": 0.10554875321686268,
+          "val_loss": 0.09967270493507385,
+          "lr": 0.0002939239460421746,
+          "train_s": 337.01234907799994,
+          "optimizer_s_per_step": 3.3701234907799993,
+          "grad_norm": 0.0023548167664557695
+        },
+        {
+          "step": 300,
+          "train_loss": 0.1003116549551487,
+          "val_loss": 0.09944452345371246,
+          "lr": 0.0002761880299246772,
+          "train_s": 341.72228502199994,
+          "optimizer_s_per_step": 3.4172228502199995,
+          "grad_norm": 0.0032234834507107735
+        },
+        {
+          "step": 400,
+          "train_loss": 0.10647916771471501,
+          "val_loss": 0.09942534565925598,
+          "lr": 0.00024822911009179276,
+          "train_s": 340.86773239600006,
+          "optimizer_s_per_step": 3.4086773239600006,
+          "grad_norm": 0.003955726977437735
+        },
+        {
+          "step": 500,
+          "train_loss": 0.10639471486210823,
+          "val_loss": 0.09933916479349136,
+          "lr": 0.00021231225195028297,
+          "train_s": 341.00047257000006,
+          "optimizer_s_per_step": 3.4100047257000003,
+          "grad_norm": 0.007016505114734173
+        },
+        {
+          "step": 600,
+          "train_loss": 0.10774347580969333,
+          "val_loss": 0.09932690858840942,
+          "lr": 0.00017134722574099276,
+          "train_s": 340.8148551969998,
+          "optimizer_s_per_step": 3.4081485519699983,
+          "grad_norm": 0.005328035447746515
+        },
+        {
+          "step": 700,
+          "train_loss": 0.10199500307440758,
+          "val_loss": 0.09919170290231705,
+          "lr": 0.00012865277425900724,
+          "train_s": 341.12933518499995,
+          "optimizer_s_per_step": 3.4112933518499995,
+          "grad_norm": 0.005925397854298353
+        },
+        {
+          "step": 800,
+          "train_loss": 0.10150541871786117,
+          "val_loss": 0.09912220388650894,
+          "lr": 8.768774804971705e-05,
+          "train_s": 336.773222929,
+          "optimizer_s_per_step": 3.36773222929,
+          "grad_norm": 0.02067662961781025
+        },
+        {
+          "step": 900,
+          "train_loss": 0.10617072314023972,
+          "val_loss": 0.09910885244607925,
+          "lr": 5.1770889908207245e-05,
+          "train_s": 338.0165225660003,
+          "optimizer_s_per_step": 3.3801652256600025,
+          "grad_norm": 0.007149574346840382
+        },
+        {
+          "step": 1000,
+          "train_loss": 0.10388769261538983,
+          "val_loss": 0.09907815605401993,
+          "lr": 2.38119700753228e-05,
+          "train_s": 339.65069154799994,
+          "optimizer_s_per_step": 3.3965069154799994,
+          "grad_norm": 0.003801180049777031
+        },
+        {
+          "step": 1100,
+          "train_loss": 0.10722962081432343,
+          "val_loss": 0.09907106310129166,
+          "lr": 6.076053957825411e-06,
+          "train_s": 340.39330481700017,
+          "optimizer_s_per_step": 3.4039330481700016,
+          "grad_norm": 0.004896643105894327
+        },
+        {
+          "step": 1200,
+          "train_loss": 0.10622510172426701,
+          "val_loss": 0.09907130151987076,
+          "lr": 0.0,
+          "train_s": 338.07050122100054,
+          "optimizer_s_per_step": 3.3807050122100053,
+          "grad_norm": 0.015080112963914871
+        }
+      ],
+      "status": "complete",
+      "attempt_wall_s": [
+        4357.9734980779995
+      ],
+      "peak_alloc_gib": 30.377460479736328
+    },
+    "slot_b_pre_txtfusion": {
+      "arm": "slot_b_pre_txtfusion",
+      "params": 998209,
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "history": [
+        {
+          "step": 100,
+          "train_loss": 0.10623907200992107,
+          "val_loss": 0.10003174841403961,
+          "lr": 0.0003,
+          "train_s": 334.728233786,
+          "optimizer_s_per_step": 3.34728233786,
+          "grad_norm": 0.003578032599762082
+        },
+        {
+          "step": 200,
+          "train_loss": 0.10565573371946811,
+          "val_loss": 0.09965694695711136,
+          "lr": 0.0002939239460421746,
+          "train_s": 327.924736725,
+          "optimizer_s_per_step": 3.27924736725,
+          "grad_norm": 0.0017851305892691016
+        },
+        {
+          "step": 300,
+          "train_loss": 0.100363266505301,
+          "val_loss": 0.09951087087392807,
+          "lr": 0.0002761880299246772,
+          "train_s": 327.94915770900013,
+          "optimizer_s_per_step": 3.2794915770900013,
+          "grad_norm": 0.002188894897699356
+        },
+        {
+          "step": 400,
+          "train_loss": 0.1066834107041359,
+          "val_loss": 0.09955602139234543,
+          "lr": 0.00024822911009179276,
+          "train_s": 327.80928077199997,
+          "optimizer_s_per_step": 3.27809280772,
+          "grad_norm": 0.0022138829808682203
+        },
+        {
+          "step": 500,
+          "train_loss": 0.10659381382167339,
+          "val_loss": 0.09949377179145813,
+          "lr": 0.00021231225195028297,
+          "train_s": 327.85558479999986,
+          "optimizer_s_per_step": 3.2785558479999986,
+          "grad_norm": 0.0023749747779220343
+        },
+        {
+          "step": 600,
+          "train_loss": 0.10792487598955632,
+          "val_loss": 0.0994318351149559,
+          "lr": 0.00017134722574099276,
+          "train_s": 328.4312874079999,
+          "optimizer_s_per_step": 3.284312874079999,
+          "grad_norm": 0.0028428207151591778
+        },
+        {
+          "step": 700,
+          "train_loss": 0.10228545270860195,
+          "val_loss": 0.09940146654844284,
+          "lr": 0.00012865277425900724,
+          "train_s": 328.0596297279999,
+          "optimizer_s_per_step": 3.280596297279999,
+          "grad_norm": 0.003916714806109667
+        },
+        {
+          "step": 800,
+          "train_loss": 0.10179038561880588,
+          "val_loss": 0.09938076883554459,
+          "lr": 8.768774804971705e-05,
+          "train_s": 328.16016408800033,
+          "optimizer_s_per_step": 3.2816016408800035,
+          "grad_norm": 0.012456986121833324
+        },
+        {
+          "step": 900,
+          "train_loss": 0.10644300661981106,
+          "val_loss": 0.09938406944274902,
+          "lr": 5.1770889908207245e-05,
+          "train_s": 328.02664703100027,
+          "optimizer_s_per_step": 3.2802664703100026,
+          "grad_norm": 0.005839516408741474
+        },
+        {
+          "step": 1000,
+          "train_loss": 0.10416200265288353,
+          "val_loss": 0.09933880716562271,
+          "lr": 2.38119700753228e-05,
+          "train_s": 327.838187503,
+          "optimizer_s_per_step": 3.2783818750299996,
+          "grad_norm": 0.0016646955627948046
+        },
+        {
+          "step": 1100,
+          "train_loss": 0.10750858016312122,
+          "val_loss": 0.09934064000844955,
+          "lr": 6.076053957825411e-06,
+          "train_s": 327.7665594260002,
+          "optimizer_s_per_step": 3.277665594260002,
+          "grad_norm": 0.002908663358539343
+        },
+        {
+          "step": 1200,
+          "train_loss": 0.1065069318562746,
+          "val_loss": 0.09934228658676147,
+          "lr": 0.0,
+          "train_s": 327.97173639400035,
+          "optimizer_s_per_step": 3.2797173639400032,
+          "grad_norm": 0.003031956497579813
+        }
+      ],
+      "status": "complete",
+      "attempt_wall_s": [
+        4209.2269387080005
+      ],
+      "peak_alloc_gib": 31.11395263671875
+    }
+  },
+  "smoke": {
+    "slot_a_painter_gates": {
+      "arm": "slot_a_painter_gates",
+      "params": 1067868,
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "history": [
+        {
+          "step": 1,
+          "train_loss": 0.08587031811475754,
+          "grad_norm": 0.001958585111424327,
+          "min_abs_gate_grad": 6.854534149169922e-07,
+          "code_grad_norm": 0.0017662168247625232
+        },
+        {
+          "step": 2,
+          "train_loss": 0.11033245921134949,
+          "grad_norm": 0.0016146193956956267,
+          "min_abs_gate_grad": 2.635642886161804e-07,
+          "code_grad_norm": 0.0014343376969918609
+        },
+        {
+          "step": 3,
+          "train_loss": 0.09597847610712051,
+          "grad_norm": 0.0015625935047864914,
+          "min_abs_gate_grad": 1.5972182154655457e-07,
+          "code_grad_norm": 0.0013690425548702478
+        },
+        {
+          "step": 4,
+          "train_loss": 0.09268630295991898,
+          "grad_norm": 0.001018623705022037,
+          "min_abs_gate_grad": 1.043081283569336e-07,
+          "code_grad_norm": 0.0008940408006310463
+        },
+        {
+          "step": 5,
+          "train_loss": 0.1123826652765274,
+          "grad_norm": 0.007593287155032158,
+          "min_abs_gate_grad": 3.3527612686157227e-07,
+          "code_grad_norm": 0.006603070069104433
+        },
+        {
+          "step": 6,
+          "train_loss": 0.11642193794250488,
+          "grad_norm": 0.0016073583392426372,
+          "min_abs_gate_grad": 1.564621925354004e-07,
+          "code_grad_norm": 0.0014293624553829432
+        },
+        {
+          "step": 7,
+          "train_loss": 0.10560383647680283,
+          "grad_norm": 0.010009963996708393,
+          "min_abs_gate_grad": 1.3457611203193665e-07,
+          "code_grad_norm": 0.008536730892956257
+        },
+        {
+          "step": 8,
+          "train_loss": 0.11900593340396881,
+          "grad_norm": 0.0032287270296365023,
+          "min_abs_gate_grad": 2.2957101464271545e-07,
+          "code_grad_norm": 0.0028347261250019073
+        },
+        {
+          "step": 9,
+          "train_loss": 0.06777380406856537,
+          "grad_norm": 0.00195986102335155,
+          "min_abs_gate_grad": 2.123415470123291e-07,
+          "code_grad_norm": 0.0017294881399720907
+        },
+        {
+          "step": 10,
+          "train_loss": 0.09746908396482468,
+          "grad_norm": 0.002002159832045436,
+          "min_abs_gate_grad": 3.725290298461914e-07,
+          "code_grad_norm": 0.001780891907401383
+        }
+      ],
+      "status": "complete",
+      "attempt_wall_s": [
+        141.27223322700002
+      ],
+      "peak_alloc_gib": 30.276543617248535,
+      "scale_zero_bitwise": true,
+      "nan_count": 0,
+      "steps_per_second": 0.2814481863007237
+    },
+    "slot_b_pre_txtfusion": {
+      "arm": "slot_b_pre_txtfusion",
+      "params": 998209,
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "history": [
+        {
+          "step": 1,
+          "train_loss": 0.08588460832834244,
+          "grad_norm": 0.008482169359922409,
+          "min_abs_gate_grad": 1.9742781660170294e-05,
+          "code_grad_norm": 0.0075197983533144
+        },
+        {
+          "step": 2,
+          "train_loss": 0.11030140519142151,
+          "grad_norm": 0.0025099380873143673,
+          "min_abs_gate_grad": 3.3372268717357656e-06,
+          "code_grad_norm": 0.002225730801001191
+        },
+        {
+          "step": 3,
+          "train_loss": 0.09595845639705658,
+          "grad_norm": 0.002326826797798276,
+          "min_abs_gate_grad": 1.110444145524525e-06,
+          "code_grad_norm": 0.0020741899497807026
+        },
+        {
+          "step": 4,
+          "train_loss": 0.09267353266477585,
+          "grad_norm": 0.0026514106430113316,
+          "min_abs_gate_grad": 2.8609235869225813e-06,
+          "code_grad_norm": 0.0023870409931987524
+        },
+        {
+          "step": 5,
+          "train_loss": 0.11220686137676239,
+          "grad_norm": 0.011495118029415607,
+          "min_abs_gate_grad": 1.703002340036619e-06,
+          "code_grad_norm": 0.010178044438362122
+        },
+        {
+          "step": 6,
+          "train_loss": 0.11640817672014236,
+          "grad_norm": 0.0033373888581991196,
+          "min_abs_gate_grad": 2.695343482628232e-06,
+          "code_grad_norm": 0.002964255167171359
+        },
+        {
+          "step": 7,
+          "train_loss": 0.10559263825416565,
+          "grad_norm": 0.002075752941891551,
+          "min_abs_gate_grad": 2.344350150451646e-06,
+          "code_grad_norm": 0.001833323622122407
+        },
+        {
+          "step": 8,
+          "train_loss": 0.1190069168806076,
+          "grad_norm": 0.006012813188135624,
+          "min_abs_gate_grad": 1.3514517377188895e-05,
+          "code_grad_norm": 0.005262854043394327
+        },
+        {
+          "step": 9,
+          "train_loss": 0.06777302920818329,
+          "grad_norm": 0.004066998139023781,
+          "min_abs_gate_grad": 7.008284683251986e-06,
+          "code_grad_norm": 0.0036393178161233664
+        },
+        {
+          "step": 10,
+          "train_loss": 0.09749787300825119,
+          "grad_norm": 0.004291771911084652,
+          "min_abs_gate_grad": 5.267501819616882e-06,
+          "code_grad_norm": 0.003704178612679243
+        }
+      ],
+      "status": "complete",
+      "attempt_wall_s": [
+        187.886545145
+      ],
+      "peak_alloc_gib": 30.929460525512695,
+      "scale_zero_bitwise": true,
+      "nan_count": 0,
+      "steps_per_second": 0.2529796973255533
+    }
+  },
+  "feature_cache": {
+    "dataset_revision": "92f770d82c446be254329bb402a151de94db5fad",
+    "raw_revision": "6b0ece7fffb640c5e3bcbe0a7f10f66b8e60a603",
+    "resolution": 768,
+    "text_max_length": 512,
+    "format": 1,
+    "images": 438,
+    "text_length_range": [
+      15,
+      84
+    ],
+    "latent_shape": [
+      2304,
+      64
+    ],
+    "text_tail_shape": [
+      12,
+      2560
+    ],
+    "csd_shape": [
+      768
+    ],
+    "negative_tokens": 5,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "wall_s": 100.948165691
+  },
+  "arm_a_gates": {
+    "values": [
+      0.10008072108030319,
+      0.09208584576845169,
+      0.14037129282951355,
+      0.13737480342388153,
+      0.1140245869755745,
+      0.15587438642978668,
+      0.12628813087940216,
+      0.18143364787101746,
+      0.17788393795490265,
+      0.176971897482872,
+      0.5307609438896179,
+      0.48263752460479736,
+      0.4219609200954437,
+      0.4609009325504303,
+      0.4087904691696167,
+      0.4277843236923218,
+      0.4360770583152771,
+      0.4882751703262329,
+      0.4249093234539032,
+      0.4320719242095947,
+      0.4784075915813446,
+      0.4951578378677368,
+      0.46982327103614807,
+      0.516945481300354,
+      0.534578263759613,
+      0.5819478631019592,
+      0.5380445122718811,
+      0.4769485890865326
+    ],
+    "architect_mean": 0.14023892506957053,
+    "painter_mean": 0.4781123333507114,
+    "architect_range": [
+      0.09208584576845169,
+      0.18143364787101746
+    ],
+    "painter_range": [
+      0.4087904691696167,
+      0.5819478631019592
+    ]
+  },
+  "dial_scale_zero_png_bitwise": true,
+  "dial_scale_one_png_bitwise": true,
+  "dial": {
+    "render_count": 12,
+    "scorer_status": "complete",
+    "render_gpu": "NVIDIA H100 80GB HBM3",
+    "sheet_backend": "local Pillow",
+    "metric_provenance": {
+      "0.0": "Exact match to Modal A/B base output",
+      "1.0": "Exact match to Modal A/B Arm B output",
+      "0.5": "Colab, same judges and Modal reference CSD",
+      "1.5": "Colab, same judges and Modal reference CSD"
+    },
+    "alternate_scoring": {
+      "provider": "Colab",
+      "device": "cpu",
+      "gpu": null,
+      "packages": {
+        "torch": "2.14.1+cpu",
+        "transformers": "5.24.1",
+        "open_clip_torch": "4.2.2"
+      },
+      "judge_source_sha256": "0b489c8d4d54b9e092b32db3817b79e9579973e31593faf0719db2ac013b870e",
+      "render_source": "Committed Modal H100 PNGs and latency receipts",
+      "matched_png_max_abs_score_delta": {
+        "csd": 0.000796884298324585,
+        "dino_leakage": 0.00024821236729621887,
+        "clip_t": 0.0003877878189086914
+      }
+    }
+  },
+  "dial_metrics": {
+    "0.0": {
+      "csd": 0.19037998219331106,
+      "dino_leakage": 0.02702856498459975,
+      "clip_t": 0.3070850968360901,
+      "latency_s": 7.372120407000003
+    },
+    "0.5": {
+      "csd": 0.2212232450644175,
+      "dino_leakage": 0.036172714084386826,
+      "clip_t": 0.3028870224952698,
+      "latency_s": 7.337492331666669
+    },
+    "1.0": {
+      "csd": 0.3358783721923828,
+      "dino_leakage": 0.05943142126003901,
+      "clip_t": 0.2942448655764262,
+      "latency_s": 7.297196324999997
+    },
+    "1.5": {
+      "csd": 0.36046197017033893,
+      "dino_leakage": 0.07000043615698814,
+      "clip_t": 0.2786404589811961,
+      "latency_s": 7.3096197473333335
+    }
+  }
+}
