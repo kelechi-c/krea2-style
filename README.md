@@ -138,6 +138,12 @@ little (.038 -> .031; the copying code 271828 .069 -> .045), one seed, so a weak
 steps 0-1 removes most of the style (CSD .325), it does not separate style from copying.
 The 44-render showcase is in `runs/krea2_sref_showcase/` (RunPod A40, about $0.42 for both).
 
-Next: an MLP-neuron cleanliness audit of `text_fusion` and `txt_in` (`scripts/runpod_krea2_neuron_audit.py`,
-`runs/krea2_neuron_audit/config_prereg.json`), to see whether style and content already sit in separate neurons before
-trying an SAE.
+Neuron audit (`scripts/runpod_krea2_neuron_audit.py`, `src/chameleon/neuron_audit.py`, results in
+`runs/krea2_neuron_audit/`): 5 neuron layers on the style path plus the `txt_in` output as a non-privileged control,
+959 crossed style x subject images and 8000 MegaStyle images, label-permutation nulls, pre-registered clean rule.
+Subject variance dominates every unit (median subject eta-squared about .4-.5, same for random directions), so the literal
+rule calls most units content-clean. Against random unit directions the SwiGLU / GELU units are heavier-tailed
+(style-minus-subject margin 99.9th percentile .35 vs .05 in `lw0`, .68 vs .31 in the `txt_in` GELU hidden) and
+the `txt_in` output is not, so the neuron basis is mildly privileged. Mean-ablating the 500 most content-clean `lw0`
+units is indistinguishable from ablating random units (CSD .278 vs .281). Qwen3-VL picture reads use a linear patch embed
+(`fast_patch_embed`) instead of the bf16 Conv3d fallback: 0.38 to about 26-45 img/s on an A40.

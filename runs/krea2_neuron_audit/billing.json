@@ -1,0 +1,10 @@
+{
+  "platform": "runpod",
+  "gpu": "NVIDIA A40 secure",
+  "rate_usd_per_hr": 0.59,
+  "runpod2_usd": 0.6755,
+  "runpod2_runtime_minutes_booked": 77.4,
+  "first_pod_usd_upper_bound": 1.1606,
+  "first_pod_note": "that ledger is an account-balance delta taken after the pod had already ended and may include another agent's pods; it produced no results (extract at 0.38 img/s was aborted)",
+  "pods_terminated": true
+}

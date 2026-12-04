@@ -1,0 +1,8 @@
+{
+ "gate": {
+  "rule": "pass if mean_i(new vs stock1) >= mean_i(floor_i) - .001 and min_i(new vs stock1) >= min_i(floor_i) - .003; floor_i = cosine(stock batch 8, stock batch 1) of style tokens",
+  "mean_margin": 0.001,
+  "min_margin": 0.003
+ },
+ "written_before_evaluation": true
+}

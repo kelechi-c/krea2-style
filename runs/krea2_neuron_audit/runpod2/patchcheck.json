@@ -1,0 +1,15 @@
+{
+ "patches": 768,
+ "dtype": "torch.bfloat16",
+ "has_bias": true,
+ "A_fused": {
+  "exact_match_fraction": 0.9995778799057007,
+  "max_abs_diff": 0.00390625,
+  "mean_abs_diff": 1.1198315519322932e-07
+ },
+ "B_separate_bias": {
+  "exact_match_fraction": 0.6749801635742188,
+  "max_abs_diff": 0.03125,
+  "mean_abs_diff": 0.00043111504055559635
+ }
+}

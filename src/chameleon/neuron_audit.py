@@ -1,4 +1,4 @@
-"""zero-training neuron audit maths (numpy only): are single neurons already style-only or content-only?
+"""zero-training neuron audit maths: are single neurons already style-only or content-only?
 
 two-way effect sizes on per-image activations y [n, d] with a style label and a subject label per image:
   eta_style   = share of total variance explained by style after the subject effect is removed
@@ -6,10 +6,12 @@ two-way effect sizes on per-image activations y [n, d] with a style label and a 
 (sequential sums of squares of an additive two-factor model; both are fractions of the total variance).
 nulls are label permutations (style labels permuted inside each subject, subject labels inside each style), with a
 max-statistic over the neurons of a layer so a family-wise error of .01 is reachable with a few hundred permutations.
+the maths is numpy; the permutation loops can run on a torch device (`device="cuda"`), which gives the same nulls up
+to fp32 summation order (same rng draws, same label partitions).
 """
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 
 import numpy as np
@@ -117,8 +119,33 @@ def null_summary(observed: np.ndarray, maxima: np.ndarray, mean_sum: float, coun
                 float(np.quantile(maxima, 1 - alpha)))
 
 
+Scorer = Callable[[np.ndarray], dict[str, tuple[float, float]]]
+
+
+def max_mean(e: np.ndarray) -> tuple[float, float]:
+    """Largest and mean value of one permutation's effect sizes."""
+    return float(e.max()), float(e.mean())
+
+
+def subspace_scorer(prepared: Mapping[str, tuple[np.ndarray, np.ndarray]], device: str | None) -> Scorer:
+    """q -> {layer: (max, mean)} of explained(q, ...), in numpy or on a torch device (one host sync per call)."""
+    if device is None:
+        return lambda q: {n: max_mean(explained(q, yc, t)) for n, (yc, t) in prepared.items()}
+    import torch
+
+    held = {n: (torch.from_numpy(yc).to(device), torch.from_numpy(t).to(device)) for n, (yc, t) in prepared.items()}
+
+    def score(q: np.ndarray) -> dict[str, tuple[float, float]]:
+        qt = torch.from_numpy(np.ascontiguousarray(q, dtype=np.float32)).to(device)
+        rows = [((qt.T @ yc).square_().sum(0) / t) for yc, t in held.values()]
+        packed = torch.stack([torch.stack([e.max(), e.mean()]) for e in rows]).cpu().numpy()
+        return {n: (float(a), float(b)) for n, (a, b) in zip(held, packed, strict=True)}
+
+    return score
+
+
 def two_way_null(layers: Mapping[str, np.ndarray], style: np.ndarray, subject: np.ndarray, permutations: int,
-                 seed: int = 0, alpha: float = ALPHA) -> dict[str, dict[str, Null]]:
+                 seed: int = 0, alpha: float = ALPHA, device: str | None = None) -> dict[str, dict[str, Null]]:
     """Observed two-way eta squared of every layer and the max-statistic permutation nulls of both factors."""
     (si, ks), (ci, kc) = codes(style), codes(subject)
     rng = np.random.default_rng(seed)
@@ -126,35 +153,60 @@ def two_way_null(layers: Mapping[str, np.ndarray], style: np.ndarray, subject: n
     ds, dc = centred_design(si, ks), centred_design(ci, kc)
     base = {"style": extra_basis(ds, dc), "subject": extra_basis(dc, ds)}
     obs = {n: {f: explained(base[f], yc, t) for f in base} for n, (yc, t) in prepared.items()}
+    score = subspace_scorer(prepared, device)
     maxima = {n: {f: np.zeros(permutations) for f in base} for n in layers}
     sums = {n: dict.fromkeys(base, 0.0) for n in layers}
     for b in range(permutations):
         shuffled = {"style": (permute_within(ci, si, rng), ks, dc), "subject": (permute_within(si, ci, rng), kc, ds)}
         for f, (idx, k, other) in shuffled.items():
-            q = extra_basis(centred_design(idx, k), other)
-            for n, (yc, t) in prepared.items():
-                e = explained(q, yc, t)
-                maxima[n][f][b] = e.max()
-                sums[n][f] += float(e.mean())
+            for n, (top, avg) in score(extra_basis(centred_design(idx, k), other)).items():
+                maxima[n][f][b] = top
+                sums[n][f] += avg
     return {n: {f: null_summary(obs[n][f], maxima[n][f], sums[n][f], permutations, alpha) for f in base}
             for n in layers}
 
 
+def group_scorer(prepared: Mapping[str, tuple[np.ndarray, np.ndarray]], starts: np.ndarray, sizes: np.ndarray,
+                 device: str | None) -> Callable[[np.ndarray], dict[str, tuple[float, float]]]:
+    """rows (a row order filling the sorted group slots) -> {layer: (max, mean)} of group_eta, numpy or torch."""
+    if device is None:
+        return lambda rows: {n: max_mean(group_eta(yc, t, rows, starts, sizes)) for n, (yc, t) in prepared.items()}
+    import torch
+
+    held = {n: (torch.from_numpy(yc).to(device), torch.from_numpy(t).to(device)) for n, (yc, t) in prepared.items()}
+    slot = np.repeat(np.arange(len(sizes)), sizes)  # group of each sorted slot
+    size = torch.from_numpy(sizes.astype(np.float32)).to(device)[:, None]
+
+    def score(rows: np.ndarray) -> dict[str, tuple[float, float]]:
+        label = np.empty(len(rows), dtype=np.int64)
+        label[rows] = slot  # the row placed in a slot takes that slot's group: the same partition as group_eta
+        index = torch.from_numpy(label).to(device)
+        out = []
+        for yc, t in held.values():
+            sums = torch.zeros(len(sizes), yc.shape[1], device=device).index_add_(0, index, yc)
+            e = (sums.square_() / size).sum(0) / t
+            out.append(torch.stack([e.max(), e.mean()]))
+        packed = torch.stack(out).cpu().numpy()
+        return {n: (float(a), float(b)) for n, (a, b) in zip(held, packed, strict=True)}
+
+    return score
+
+
 def one_way_null(layers: Mapping[str, np.ndarray], labels: np.ndarray, permutations: int, seed: int = 0,
-                 alpha: float = ALPHA) -> dict[str, Null]:
+                 alpha: float = ALPHA, device: str | None = None) -> dict[str, Null]:
     """Observed one-way eta squared (style only) of every layer and its max-statistic null (rows shuffled)."""
     rng = np.random.default_rng(seed)
     order, starts, sizes = groups(labels)
     prepared = {n: prepare(y) for n, y in layers.items()}
     obs = {n: group_eta(yc, t, order, starts, sizes) for n, (yc, t) in prepared.items()}
+    score = group_scorer(prepared, starts, sizes, device)
     maxima = {n: np.zeros(permutations) for n in layers}
     sums = dict.fromkeys(layers, 0.0)
     for b in range(permutations):
         shuffled = order[rng.permutation(len(order))]  # a random row lands in each sorted slot
-        for n, (yc, t) in prepared.items():
-            e = group_eta(yc, t, shuffled, starts, sizes)
-            maxima[n][b] = e.max()
-            sums[n] += float(e.mean())
+        for n, (top, avg) in score(shuffled).items():
+            maxima[n][b] = top
+            sums[n] += avg
     return {n: null_summary(obs[n], maxima[n], sums[n], permutations, alpha) for n in layers}
 
 
@@ -193,6 +245,16 @@ def fractions(v: Verdict) -> dict[str, float]:
     n = len(v.dead)
     return dict(style_clean=float(v.style_clean.mean()), content_clean=float(v.content_clean.mean()),
                 mixed=float(v.mixed.mean()), dead=float(v.dead.mean()), neurons=n)
+
+
+def rotate(y: np.ndarray, directions: np.ndarray, device: str | None = None) -> np.ndarray:
+    """y @ directions in fp32, on a torch device when given."""
+    if device is None:
+        return (np.asarray(y, dtype=np.float32) @ directions).astype(np.float32)
+    import torch
+
+    out = torch.from_numpy(np.ascontiguousarray(y, dtype=np.float32)).to(device) @ torch.from_numpy(directions).to(device)
+    return out.cpu().numpy()
 
 
 def random_directions(d: int, count: int, seed: int = 0) -> np.ndarray:

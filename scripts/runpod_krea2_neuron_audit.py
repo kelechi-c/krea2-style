@@ -7,7 +7,7 @@ question: are the neurons on the style path already split into style neurons and
   extract           pod: per-image neuron statistics of the crossed set and 8k megastyle images, refit default space
   analyze           pod: eta squared, permutation nulls, random-direction control, plan for the causal check
   causal            pod: mean-ablate content-clean neurons on the raw-token path, render and score
-  atlas <run>       local: top-activating 9-image grids of the best layer's cleanest neurons
+  atlas             pod: top-activating 9-image grids of the best layer's cleanest neurons
 """
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ import gc
 import io
 import json
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from hashlib import sha256
 from importlib.metadata import version
@@ -37,7 +38,8 @@ MEGA_REPO, MEGA_SHARD, MEGA_ROWS = "tencent/MegaStyle-1.4M", "train-00012.parque
 LAYERS = ("lw0", "lw1", "rf0", "rf1", "tin_h")  # neuron layers (privileged basis candidates)
 CONTROL = "tin_out"  # txt_in output coordinates: not a privileged basis
 HEAD = LAYERS + (CONTROL,)
-BATCH, PERMS_CROSSED, PERMS_MEGA, ABLATE_CAP = 16, 500, 200, 500
+BATCH, PERMS_CROSSED, PERMS_MEGA, ABLATE_CAP = 32, 500, 200, 500
+DECODE_THREADS = 8
 STYLES = b.PROBE
 SAVE_MEGA_EVERY = 4  # per-token txt_in output of every 4th megastyle image (2000) plus all crossed images
 Row = dict[str, Any]
@@ -209,6 +211,39 @@ def image_mask(pipe: Any, image: Any) -> Any:
     return mask
 
 
+def vl_inputs(pipe: Any, pics: list[Any], pool: Any) -> dict[str, Any]:
+    """CPU side of a batched picture read: decode / resize in threads, one processor call (same template, no padding)."""
+    import torch
+    from PIL import Image
+    from chameleon import krea2_sref as ks
+
+    def pixels(load: Any) -> Any:
+        im = load().convert("RGB").resize(ks.PICTURE_SIZE, Image.Resampling.LANCZOS)
+        return torch.from_numpy(np.asarray(im).astype(np.float32) / 255).permute(2, 0, 1)
+
+    images = list(pool.map(pixels, pics))
+    return dict(pipe.vl_processor(text=[ks.PICTURE] * len(images), images=images, return_tensors="pt",
+                                  do_rescale=False))
+
+
+def vl_states(pipe: Any, inputs: dict[str, Any]) -> Any:
+    """GPU side: Qwen3-VL taps [b, 108, 12, 2560] for a processed batch (as ks.picture_states, batched)."""
+    from chameleon import krea2_sref as ks
+
+    return ks.picture_states_batch(pipe, inputs)
+
+
+def check_batched(pipe: Any, states: Any, pic: Any) -> float:
+    """Relative max difference between the batched read of a picture and the one-picture path (bf16 tolerance)."""
+    from chameleon import krea2_sref as ks
+
+    single = ks.picture_states(pipe, pic).float()
+    diff = float((states.float() - single).abs().max() / single.abs().max().clamp_min(1e-6))
+    if diff > 0.05:
+        raise RuntimeError(f"batched qwen3-vl read differs from the single path: rel max diff {diff:.4f}")
+    return diff
+
+
 def load_models(with_encoder: bool = True) -> tuple[Any, Any]:
     """Pipeline (text encoder on gpu) with the dit and the ostris lora enabled."""
     import torch
@@ -281,27 +316,42 @@ def extract() -> None:
     held_x: list[np.ndarray] = []
     held_labels: list[str] = []
     begin = time()
-    with torch.inference_mode():
-        for i in range(0, len(jobs), BATCH):
-            chunk = jobs[i:i + BATCH]
-            states = torch.stack([ks.picture_states(pipe, j["load"]()) for j in chunk])
+    chunks = [jobs[i:i + BATCH] for i in range(0, len(jobs), BATCH)]
+    timing = dict(wait=0.0, vlm=0.0, fusion=0.0, host=0.0)
+    with ThreadPoolExecutor(DECODE_THREADS) as pool, ThreadPoolExecutor(1) as ahead, torch.inference_mode():
+        pending = ahead.submit(vl_inputs, pipe, [j["load"] for j in chunks[0]], pool)
+        for c, chunk in enumerate(chunks):
+            t0 = time()
+            inputs = pending.result()
+            if c + 1 < len(chunks):  # the next batch is decoded and processed while this one runs on the gpu
+                pending = ahead.submit(vl_inputs, pipe, [j["load"] for j in chunks[c + 1]], pool)
+            t1 = time()
+            states = vl_states(pipe, inputs)
+            if c == 0:
+                say(f"batched vs single qwen3-vl read: rel max diff {check_batched(pipe, states[0], chunk[0]['load']()):.5f}")
+            torch.cuda.synchronize()
+            t2 = time()
             sink: dict[str, Any] = {}
             with capture(dit, mask_cuda, sink):
                 tokens = ks.style_tokens(dit, states)  # [b, 108, 6144] fp32
             sink[CONTROL] = reduce(tokens, mask_cuda)
+            host = {n: torch.stack(list(v.values())).cpu().numpy() for n, v in sink.items()}  # [4 stats, b, d]
+            flat = tokens.cpu().numpy()  # one transfer per batch; also the source of the kept fp16 tokens
+            t3 = time()
+            stats = tuple(sink[HEAD[0]])
             for j_set in names:
                 pick = [k for k, j in enumerate(chunk) if j["set"] == j_set]
                 if not pick:
                     continue
                 for n in HEAD:
-                    for stat, value in sink[n].items():
-                        store[j_set][n][stat].append(value[pick].cpu().numpy())
+                    for a, stat in enumerate(stats):
+                        store[j_set][n][stat].append(host[n][a][pick])
                 keep = [k for k in pick if chunk[k]["keep"]]
                 if keep:
                     start = cursor[j_set]
-                    tokens_out[j_set][start:start + len(keep)] = tokens[keep].half().cpu().numpy()
+                    tokens_out[j_set][start:start + len(keep)] = flat[keep].astype(np.float16)
                     cursor[j_set] += len(keep)
-            flat = tokens.flatten(1).cpu().numpy()
+            flat = flat.reshape(len(chunk), -1)
             for k, j in enumerate(chunk):
                 if j["held"]:
                     held_x.append(flat[k].copy())
@@ -309,8 +359,13 @@ def extract() -> None:
                 else:
                     sums[j["style"]] = sums.get(j["style"], 0) + flat[k]
                     counts[j["style"]] = counts.get(j["style"], 0) + 1
-            if (i // BATCH) % 25 == 0:
-                say(f"extract {i + len(chunk)}/{len(jobs)} {time() - begin:.0f}s")
+            t4 = time()
+            for key, value in zip(timing, (t1 - t0, t2 - t1, t3 - t2, t4 - t3), strict=True):
+                timing[key] += value
+            if c < 3 or c % 5 == 0:
+                done = sum(len(x) for x in chunks[:c + 1])
+                say(f"extract {done}/{len(jobs)} {time() - begin:.0f}s {done / (time() - begin):.1f} img/s (cumulative "
+                    + " ".join(f"{k} {v:.0f}s" for k, v in timing.items()) + ")")
     peak = torch.cuda.max_memory_allocated() / 2**30
     for t in tokens_out.values():
         t.flush()
@@ -323,7 +378,7 @@ def extract() -> None:
             kept_tokens=[j["key"] for j in rows_s if j["keep"]]))
     say("neuron statistics saved")
     sh.write(OUT / "extract_receipt.json", dict(peak_allocated_gib=peak, wall_s=time() - begin, gpu=gpu.name,
-                                                images=len(jobs)))
+                                                images=len(jobs), batch=BATCH, timing_s=timing))
     del pipe, dit
     gc.collect()
     torch.cuda.empty_cache()
@@ -376,6 +431,10 @@ def verdict_table(v: na.Verdict) -> Row:
 
 def analyze() -> None:
     """Scores, nulls, verdicts, random-direction control and the plan for the causal check."""
+    import torch
+
+    device = "cuda" if torch.cuda.is_available() else None  # permutation nulls and rotations
+    say(f"analysis device {device}")
     cross, lab = load_stats("crossed")
     mega, mlab = load_stats("mega")
     style, subject = np.asarray(lab["style"]), np.asarray(lab["subject"])
@@ -385,14 +444,13 @@ def analyze() -> None:
         f"subjects {len(set(subject[keep]))}")
     means = {n: cross[f"{n}__mean"][keep] for n in HEAD}
     t = time()
-    nulls = na.two_way_null(means, style[keep], subject[keep], PERMS_CROSSED, seed=0)
+    nulls = na.two_way_null(means, style[keep], subject[keep], PERMS_CROSSED, seed=0, device=device)
     say(f"crossed nulls {time() - t:.0f}s")
     mstyle = np.asarray(mlab["style"])
-    order = np.argsort(mstyle, kind="stable")
     sizes = np.unique(mstyle, return_counts=True)[1]
     balanced = sizes.min() == sizes.max()
     mega_mean = {n: mega[f"{n}__mean"] for n in HEAD}
-    mega_null = na.one_way_null(mega_mean, mstyle, PERMS_MEGA, seed=1)
+    mega_null = na.one_way_null(mega_mean, mstyle, PERMS_MEGA, seed=1, device=device)
     say(f"megastyle nulls {time() - t:.0f}s (groups {len(sizes)}, sizes {sizes.min()}..{sizes.max()}, balanced {balanced})")
 
     rng_seed = 10
@@ -412,8 +470,8 @@ def analyze() -> None:
         mega_sig = (dens_m >= na.DENSITY) & (mg.p_adj < na.ALPHA)
         d = means[n].shape[1]
         rot = na.random_directions(d, d, seed=rng_seed)
-        rs, rc = na.two_way(means[n] @ rot, style[keep], subject[keep])
-        rm = na.one_way(mega_mean[n] @ rot, mstyle)
+        rs, rc = na.two_way(na.rotate(means[n], rot, device), style[keep], subject[keep])
+        rm = na.one_way(na.rotate(mega_mean[n], rot, device), mstyle)
         margin = es.observed - ec.observed
         rmargin = rs - rc
         entry: Row = dict(
@@ -548,9 +606,61 @@ def causal() -> None:
     say("causal done")
 
 
-def atlas(folder: Path) -> None:
-    """placeholder, replaced once the results exist."""
-    raise NotImplementedError
+ATLAS_NEURONS, ATLAS_TILE, ATLAS_COLUMNS = 30, 112, 6
+
+
+def atlas(folder: Path = OUT) -> None:
+    """Top-activating 3 x 3 image grids of the 30 most style-clean and 30 most content-clean neurons of the best layer.
+
+    ranked by the pre-registered margin; images are the 9 crossed-set pictures with the largest per-image mean
+    activation. writes atlas_<layer>.jpg and atlas_<layer>.md (style / subject of each grid image).
+    """
+    from PIL import Image, ImageDraw, ImageFont
+
+    report = json.loads((folder / "analysis.json").read_text())
+    layer = report["best_layer"]
+    z = np.load(folder / "analysis.npz")
+    stats, lab = load_stats("crossed")
+    rows = {r["image_id"]: r for r in crossed_rows()}
+    data = b.snapshot(b.DATA, b.DATA_REV, "datasets")
+    v = na.classify(z[f"{layer}__density"], z[f"{layer}__eta_style"], z[f"{layer}__eta_subject"],
+                    z[f"{layer}__p_style"], z[f"{layer}__p_subject"])
+    margin = z[f"{layer}__eta_style"] - z[f"{layer}__eta_subject"]
+    picks = {"style-clean": np.flatnonzero(v.style_clean)[np.argsort(-margin[v.style_clean])][:ATLAS_NEURONS],
+             "content-clean": np.flatnonzero(v.content_clean)[np.argsort(margin[v.content_clean])][:ATLAS_NEURONS]}
+    mean = stats[f"{layer}__mean"]
+    font = ImageFont.load_default(size=13)
+    cell, text = 3 * ATLAS_TILE + 8, 34
+    per = -(-ATLAS_NEURONS // ATLAS_COLUMNS)
+    width, height = ATLAS_COLUMNS * (cell + 12) + 24, 2 * (per * (cell + text + 12) + 40) + 24
+    sheet = Image.new("RGB", (width, height), (246, 242, 234))
+    draw = ImageDraw.Draw(sheet)
+    md = [f"# atlas of layer {layer}", "", "grids are the 9 crossed-set images with the largest per-image mean activation "
+          "(row by row, strongest first). eta = eta squared of style / subject; label = style_id | subject_id.", ""]
+    y0 = 12
+    for kind, neurons in picks.items():
+        draw.text((12, y0), f"{layer}: top {len(neurons)} {kind} neurons by margin", font=ImageFont.load_default(size=20),
+                  fill=(38, 34, 30))
+        md += [f"## {kind}", ""]
+        for k, n in enumerate(neurons):
+            top = np.argsort(-mean[:, n])[:9]
+            col, row = k % ATLAS_COLUMNS, k // ATLAS_COLUMNS
+            x, y = 12 + col * (cell + 12), y0 + 34 + row * (cell + text + 12)
+            for j, i in enumerate(top):
+                with Image.open(data / rows[lab["image"][i]]["file_name"]) as im:
+                    tile = im.convert("RGB").resize((ATLAS_TILE, ATLAS_TILE), Image.Resampling.LANCZOS)
+                sheet.paste(tile, (x + (j % 3) * (ATLAS_TILE + 4), y + (j // 3) * (ATLAS_TILE + 4)))
+            draw.text((x, y + cell), f"n{n}  eta style {z[f'{layer}__eta_style'][n]:.2f} subject "
+                      f"{z[f'{layer}__eta_subject'][n]:.2f}", font=font, fill=(38, 34, 30))
+            draw.text((x, y + cell + 16), f"density {z[f'{layer}__density'][n]:.2f}", font=font, fill=(112, 104, 94))
+            md.append(f"- n{n} (eta style {z[f'{layer}__eta_style'][n]:.3f}, subject {z[f'{layer}__eta_subject'][n]:.3f}, "
+                      f"density {z[f'{layer}__density'][n]:.2f}): " + "; ".join(
+                          f"{lab['style'][i]} | {lab['subject'][i]}" for i in top))
+        md.append("")
+        y0 += per * (cell + text + 12) + 40
+    sheet.save(folder / f"atlas_{layer}.jpg", quality=85, optimize=True)
+    (folder / f"atlas_{layer}.md").write_text("\n".join(md) + "\n")
+    say(f"atlas written for {layer}: {sheet.size}")
 
 
 if __name__ == "__main__":
@@ -558,6 +668,6 @@ if __name__ == "__main__":
     if cmd == "prereg":
         print(json.dumps(prereg(), indent=2))
     elif cmd == "atlas":
-        atlas(Path(sys.argv[2]))
+        atlas()
     else:
         {"stage": stage, "extract": extract, "analyze": analyze, "causal": causal}[cmd]()

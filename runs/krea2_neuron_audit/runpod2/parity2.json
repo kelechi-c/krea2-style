@@ -1,0 +1,98 @@
+{
+ "gate": {
+  "rule": "pass if mean_i(new vs stock1) >= mean_i(floor_i) - .001 and min_i(new vs stock1) >= min_i(floor_i) - .003; floor_i = cosine(stock batch 8, stock batch 1) of style tokens",
+  "mean_margin": 0.001,
+  "min_margin": 0.003
+ },
+ "images": [
+  "s01_h3_opalescent_editorial_ink__p01_ceramicist_workshop",
+  "s29_pointillist_divisionist_dots__a05_highland_bull_moor",
+  "s57_lumiere_autochrome_1910__u05_elevated_train_overpass",
+  "s85_silverpoint_prepared_ground__i06_observatory_dome",
+  "s127_painterly_monotype__a05_highland_bull_moor",
+  "s173_lenticular_holo__o05_market_citrus_basket",
+  "s218_prismatic_caustic_crystal__u01_tram_rain_crossing",
+  "u16_user_sref_grid__tile08"
+ ],
+ "new_vs_stock1_token_cos": [
+  0.9979364275932312,
+  0.9991853833198547,
+  0.9986769556999207,
+  0.9927493333816528,
+  0.9994221925735474,
+  0.9996726512908936,
+  0.9994778633117676,
+  0.9982944130897522
+ ],
+ "floor_token_cos": [
+  0.9999188184738159,
+  0.9999220371246338,
+  0.999602735042572,
+  0.9999313950538635,
+  0.9999152421951294,
+  0.9999368786811829,
+  0.9999394416809082,
+  0.9999442100524902
+ ],
+ "new_vs_stock1_raw_cos": [
+  0.9992589950561523,
+  0.997438907623291,
+  0.9994590282440186,
+  0.1220330148935318,
+  0.9975003600120544,
+  0.9989783763885498,
+  0.9996314644813538,
+  0.9996733665466309
+ ],
+ "floor_raw_cos": [
+  0.999976396560669,
+  0.9997926354408264,
+  0.9988768100738525,
+  0.9999618530273438,
+  0.9997665882110596,
+  0.9998272061347961,
+  0.9999794960021973,
+  0.9999166131019592
+ ],
+ "mean_new": 0.9981769025325775,
+ "mean_floor": 0.9998888447880745,
+ "min_new": 0.9927493333816528,
+ "min_floor": 0.999602735042572,
+ "passed": false,
+ "sink_diagnosis": {
+  "image3_new_vs_stock1": {
+   "token": 26,
+   "tap_position": 6,
+   "layer": 20,
+   "channel": 4,
+   "abs_diff": 6151.0,
+   "value_other": 6176.0,
+   "value_stock1": 25.0,
+   "stock1_max_abs": 5600.0
+  },
+  "image3_stock_b8_vs_stock1": {
+   "token": 94,
+   "tap_position": 11,
+   "layer": 35,
+   "channel": 4,
+   "abs_diff": 64.0,
+   "value_other": 192.0,
+   "value_stock1": 256.0,
+   "stock1_max_abs": 5600.0
+  }
+ },
+ "layers": [
+  2,
+  5,
+  8,
+  11,
+  14,
+  17,
+  20,
+  23,
+  26,
+  29,
+  32,
+  35
+ ]
+}

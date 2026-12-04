@@ -1,4 +1,4 @@
-"""CPU checks of the neuron-audit maths on planted neurons (numpy only)."""
+"""CPU checks of the neuron-audit maths on planted neurons (numpy; the torch-device nulls when torch is installed)."""
 
 import sys
 import unittest
@@ -8,6 +8,12 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from chameleon import neuron_audit as na  # noqa: E402
+
+try:
+    import torch  # noqa: F401
+    HAS_TORCH = True
+except ImportError:
+    HAS_TORCH = False
 
 STYLES, SUBJECTS = 12, 20
 
@@ -84,6 +90,29 @@ class TestAudit(unittest.TestCase):
     def test_tail_stats_gaussian_kurtosis_near_zero(self) -> None:
         t = na.tail_stats(np.random.default_rng(0).standard_normal(200000))
         self.assertAlmostEqual(t["excess_kurtosis"], 0, delta=0.1)
+
+    @unittest.skipUnless(HAS_TORCH, "torch not installed")
+    def test_torch_nulls_match_numpy(self) -> None:
+        y, style, subject = planted(1)
+        layers = {"a": y, "b": y[:, ::-1].copy() * 2}
+        two = [na.two_way_null(layers, style, subject, 25, seed=4, device=d) for d in (None, "cpu")]
+        for n in layers:
+            for f in ("style", "subject"):
+                a, b = two[0][n][f], two[1][n][f]
+                np.testing.assert_allclose(a.null_max, b.null_max, rtol=1e-4)
+                self.assertAlmostEqual(a.null_mean, b.null_mean, places=5)
+                np.testing.assert_array_equal(a.exceed, b.exceed)
+        labels = np.repeat(np.arange(15), 9).astype(str)
+        noise = {"a": np.random.default_rng(5).standard_normal((135, 40)).astype(np.float32)}
+        one = [na.one_way_null(noise, labels, 30, seed=2, device=d) for d in (None, "cpu")]
+        np.testing.assert_allclose(one[0]["a"].null_max, one[1]["a"].null_max, rtol=1e-4)
+        self.assertAlmostEqual(one[0]["a"].null_mean, one[1]["a"].null_mean, places=5)
+
+    @unittest.skipUnless(HAS_TORCH, "torch not installed")
+    def test_rotate_matches_numpy(self) -> None:
+        rng = np.random.default_rng(6)
+        y, r = rng.standard_normal((50, 30)).astype(np.float32), na.random_directions(30, 30, seed=1)
+        np.testing.assert_allclose(na.rotate(y, r, "cpu"), na.rotate(y, r), rtol=1e-4, atol=1e-5)
 
 
 if __name__ == "__main__":
