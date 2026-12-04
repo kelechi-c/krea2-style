@@ -1,0 +1,37 @@
+{
+  "registered_utc": "2026-12-04T19:33:35Z",
+  "note": "written before any phase 2 result existed; extract copies the same dict into config.json",
+  "script_sha256_at_registration": "9596008acc11575579f7c38c181921b087c71b75c159643655e83e267c4103a6",
+  "prereg": {
+    "statistic": "per-image mean over the 96 image-pad tokens (x 12 taps in the layerwise blocks), fp32",
+    "layers": {
+      "lw0": "text_fusion layerwise block 0 swiglu hidden (6912), act(gate)*up before down",
+      "lw1": "text_fusion layerwise block 1 swiglu hidden",
+      "rf0": "refiner block 0 swiglu hidden",
+      "rf1": "refiner block 1 swiglu hidden",
+      "tin_h": "txt_in gelu hidden (6144, input of linear_2)",
+      "tin_out": "txt_in output (6144), non-privileged control"
+    },
+    "crossed_set": "tensorkelechi/krea2-style-refs v3 manifest (959 rows, all labelled); the two-way analysis uses the rows whose subject occurs at least twice (the 128 single-image subjects add nothing to a subject effect)",
+    "two_way": "sequential sums of squares of an additive style + subject model, as fractions of total variance: eta_style (subject removed first) and eta_subject (style removed first); chance is about (levels - 1) / (n - 1), always reported with the permutation null mean",
+    "permutations": {
+      "crossed": 500,
+      "megastyle": 200,
+      "scheme": "style labels shuffled inside each subject, subject labels inside each style; megastyle: all labels shuffled"
+    },
+    "multiple_testing": "max-statistic: a neuron is significant when its eta squared exceeds the 1 - alpha quantile of the per-permutation maximum over the layer's neurons (alpha .01, family-wise within the layer); adjusted p = (1 + #perms with max >= observed) / (perms + 1). a literal bonferroni at .01 / (neurons in the layer) cannot be reached with this many permutations",
+    "active": "a neuron is active on an image when its largest |activation| over the image tokens is at least 10% of its own largest such value over the dataset; density = share of images on which it is active",
+    "clean": {
+      "alive": "density >= 0.02",
+      "style_clean": "alive, eta_style significant (p_adj < .01) and eta_style - eta_subject >= .15",
+      "content_clean": "alive, eta_subject significant and eta_subject - eta_style >= .15",
+      "mixed": "alive and neither of the two",
+      "dead": "density < 0.02",
+      "variant": "the same with the null mean of each factor subtracted before the margin (reported beside the literal rule: chance is higher for style than for subject, so the literal rule favours style-clean)"
+    },
+    "megastyle": "first 8000 rows of tencent/MegaStyle-1.4M train-00012.parquet (1000 styles x 8), style labels only: one-way eta squared, same null and activity rules, significant = p_adj < .01",
+    "control": "per layer, as many random unit directions (i.i.d. gaussian columns, normalised) as neurons, applied to the same per-image mean statistic (the mean commutes with a rotation, the max does not); compare quantiles, excess kurtosis and the share beyond the neuron family-wise threshold; density does not apply to directions",
+    "best_layer": "most (style_clean + content_clean) neurons among the five neuron layers",
+    "causal": "layer = best layer if it has >= 10 content-clean neurons, else the layer with most content-clean neurons; at most 500 (largest eta_subject - eta_style); if none exist at all: the top 50 by that margin, labelled fallback. ablation = replace with the dataset mean (separate means for image and non-image tokens), raw-token path, tokens injected without the 64-d projection at scale 1, same settings as the showcase, 4 locked styles x 2 prompts, same number of random neurons (3 draws)"
+  }
+}
