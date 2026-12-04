@@ -1,0 +1,88 @@
+{
+  "platform": "colab",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "total_gib": 39.4935302734375,
+  "model": "krea/Krea-2-Turbo",
+  "model_revision": "98e0fe118d17c9e3547fbb2e25acdbae2cadf7c7",
+  "raw_revision_encoder_vae": "6b0ece7fffb640c5e3bcbe0a7f10f66b8e60a603",
+  "ostris_revision": "269e1e4266b89bbabdc64a4f8cebfa0b7254078a",
+  "processor_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "dataset": "tensorkelechi/krea2-style-refs",
+  "dataset_revision": "989934cee637f39dfd7be5107a691be408327a71",
+  "dtype": "bf16",
+  "stats_dtype": "fp32 (gram accumulated fp64)",
+  "resolution": 768,
+  "steps": 8,
+  "guidance_scale": 0.0,
+  "default_fit": "orthonormal pca of 219 train-style mean token blocks (883 images), top 64",
+  "variant_fit": "refit of the first run's fisher space, r 300 reg .03",
+  "code_norm_1x": 3240.0,
+  "scales": [
+    1.0,
+    1.4,
+    1.8
+  ],
+  "probe_codes": [
+    1024,
+    271828
+  ],
+  "sws": [
+    1.0,
+    1.35,
+    1.75
+  ],
+  "dial": [
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0
+  ],
+  "code_gate": {
+    "clip_t_min": 0.25,
+    "within_dino_max": 0.08,
+    "diversity_drop_max": 0.05
+  },
+  "image_gate": {
+    "dino_max": 0.12,
+    "clip_t_min": 0.24
+  },
+  "codes": [
+    42,
+    1024,
+    7777,
+    31415,
+    99999,
+    271828,
+    768519172,
+    1337420
+  ],
+  "prompts": {
+    "fox": [
+      "a red fox sitting on a snowy stone bridge",
+      4101
+    ],
+    "espresso": [
+      "an espresso machine on a sunlit marble counter",
+      4102
+    ],
+    "lighthouse": [
+      "a lone lighthouse on rocky cliffs at dusk",
+      4103
+    ],
+    "bicycle": [
+      "a vintage bicycle leaned against a brick wall",
+      4104
+    ]
+  },
+  "script_sha256": "235d51546834dd2f6d92718552d2f5cba79ac5fe8839316f2c0ff2877035f76d",
+  "module_sha256": "a8ee1d60437a42ef1830d5106436b9d54d7e904d0f14c18d2354a7827c28cb4f",
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "diffusers": "0.43.0",
+    "transformers": "5.24.1",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0",
+    "numpy": "2.4.6"
+  }
+}

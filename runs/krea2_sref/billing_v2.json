@@ -1,0 +1,21 @@
+{
+  "platform": "colab",
+  "gpu": "A100-SXM4-40GB",
+  "session": "cham-sref2",
+  "balance_before_cu": 21.59,
+  "balance_after_cu": 19.19,
+  "spent_cu": 2.4,
+  "rate_cu_per_hour": 9.59,
+  "assigned_to_stop_s": 880,
+  "provisioning_s": 298,
+  "provisioning_note": "first `colab new` hit the 150 s timeout, second attempt assigned",
+  "job_wall_s_run_phase": 641.4998738765717,
+  "colab_active_sessions_after": 0,
+  "colab_active_assignments_after": 0,
+  "modal_containers_after": 0,
+  "modal_usd": 0.0,
+  "drive_sync": "not done: rclone tensordrive2 invalid_grant; outputs are local only",
+  "balance_at_stop_cu": 19.99,
+  "balance_settled_cu": 19.19,
+  "balance_note": "usage ledger kept dropping after stop: 19.99 at stop, 19.19 a few minutes later; spent_cu uses the settled value"
+}

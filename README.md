@@ -117,3 +117,19 @@ runs/krea2_style_refs/        # Pinned dataset manifests (metadata, pairs_train,
 runs/krea2_phase1_ab/         # Pinned Phase 1 baseline metrics & 24 comparison PNGs
 requirements.txt              # Pinned Python dependencies
 ```
+
+---
+
+## Experimental: `--sref` style codes on Krea-2-Turbo (work in progress)
+
+`src/chameleon/krea2_sref.py` adds 108 style tokens to the text tokens of `krea/Krea-2-Turbo` + the Ostris
+style-reference LoRA, with no training. A style comes from an integer code (`--sref 42`, a PCA space of per-style mean
+token blocks) or from a picture (`--sref-image`, a 64-d Fisher-debiased space read through Qwen3-VL -> `text_fusion`
+-> `txt_in`). `--sw` sets the strength.
+
+- `scripts/colab_krea2_sref_build.py`, `_extend.py`, `_v2.py`: fit the spaces and run the benchmarks against Lyra.
+- `scripts/colab_krea2_sref_showcase.py`: 16 handpicked references and 6 codes at `--sw 1.5`.
+- `runs/krea2_sref*/`: configs and summaries (the fitted `.npz` spaces are not in git).
+
+Next: a block/step gating test ("sketch first, paint later") and an MLP-neuron cleanliness audit of `text_fusion` and
+`txt_in`, to see whether style and content already sit in separate neurons before trying an SAE.

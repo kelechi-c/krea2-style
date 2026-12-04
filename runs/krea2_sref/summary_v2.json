@@ -1,0 +1,660 @@
+{
+  "status": "complete",
+  "default_space": {
+    "sd": [
+      185.78106689453125,
+      150.4709014892578,
+      142.99990844726562,
+      127.57263946533203,
+      124.11083221435547,
+      106.4324951171875,
+      103.96159362792969,
+      101.49313354492188,
+      99.48009490966797,
+      92.97264862060547,
+      89.46485900878906,
+      86.07664489746094,
+      84.17170715332031,
+      82.69170379638672,
+      80.36062622070312,
+      79.46367645263672,
+      78.69828796386719,
+      77.60586547851562,
+      75.51199340820312,
+      74.03890991210938,
+      73.81211853027344,
+      73.3376235961914,
+      71.8581314086914,
+      71.10848999023438,
+      70.07426452636719,
+      69.27409362792969,
+      68.93065643310547,
+      68.8478775024414,
+      68.76280212402344,
+      67.84788513183594,
+      67.28803253173828,
+      66.23295593261719,
+      65.60657501220703,
+      65.52114868164062,
+      65.26564025878906,
+      64.78404998779297,
+      64.44493865966797,
+      63.699405670166016,
+      63.35270309448242,
+      62.88389587402344,
+      62.13615417480469,
+      61.8925666809082,
+      61.54206848144531,
+      61.276485443115234,
+      60.773189544677734,
+      60.36838150024414,
+      59.81855392456055,
+      59.75681686401367,
+      59.277645111083984,
+      58.680423736572266,
+      58.47565841674805,
+      58.248050689697266,
+      57.88282012939453,
+      57.55046844482422,
+      57.543701171875,
+      57.11574935913086,
+      56.7381706237793,
+      56.49946975708008,
+      56.196685791015625,
+      56.0838737487793,
+      55.75637435913086,
+      55.566524505615234,
+      55.10008239746094,
+      55.043296813964844
+    ],
+    "orthonormality_error": 4.6570457925554365e-06,
+    "participation_ratio_top64": 37.172687929005974,
+    "participation_ratio_all": 94.4824753846114,
+    "variance_share_top64": 0.5905290997594799,
+    "variance_share_cumulative": {
+      "1": 0.05105710271285593,
+      "4": 0.13887549370032934,
+      "8": 0.2096450721791068,
+      "15": 0.2900207656549874,
+      "30": 0.4073187596733457,
+      "64": 0.5905290997594799
+    },
+    "style_size": 631.8209698544725,
+    "lyra_style_size": 540.0,
+    "code_norm_median_at_strength_1": 619.8063715685728,
+    "strength_at_1x": 5.227439001313235,
+    "held_between_within": {
+      "within": 127184.36343681719,
+      "between": 161376.21522348706,
+      "within_over_between": 0.7881233505240027,
+      "between_over_within": 1.2688369140885447
+    },
+    "held_reconstruction_r2": 0.1535988450050354
+  },
+  "variant_refit": {
+    "sd_rel": 0.0,
+    "gram_rel": 0.0,
+    "style_size_rel": 0.0,
+    "mean_rel": 0.0,
+    "held_between_within": {
+      "within": 57.02584913382111,
+      "between": 110.13296646881231,
+      "within_over_between": 0.5177909118607988,
+      "between_over_within": 1.931281482724897
+    }
+  },
+  "repro": {
+    "renders": {
+      "v1_42__fox.png": {
+        "max": 27,
+        "mean": 0.22138920536747686
+      },
+      "v1_a_s10.png": {
+        "max": 45,
+        "mean": 0.5439571804470487
+      }
+    },
+    "judge_abs_diff": {
+      "csd": 2.384185791015625e-07,
+      "dino": 2.9802322387695312e-08,
+      "clip_t": 5.960464477539063e-08
+    }
+  },
+  "probe_default": {
+    "table": {
+      "1.0": {
+        "within_csd": 0.23219375436504683,
+        "within_dino": 0.01660804497078061,
+        "clip_t": 0.28686219826340675,
+        "latency_s": 3.347696840763092,
+        "between_csd": 0.1927698062111934,
+        "between_dino": 0.01804008916951716,
+        "diversity": 0.8072301937888066,
+        "diversity_same_prompt": 0.3806101530790329,
+        "consistency_margin": 0.039423948153853416,
+        "dino_margin": -0.0014320441987365484,
+        "per_code": {
+          "1024": {
+            "within_csd": 0.25350746512413025,
+            "within_dino": 0.02002768001208703
+          },
+          "271828": {
+            "within_csd": 0.21088004360596338,
+            "within_dino": 0.013188409929474195
+          }
+        },
+        "strength": 5.227439001313235
+      },
+      "1.4": {
+        "within_csd": 0.3203532285988331,
+        "within_dino": 0.022878578514792025,
+        "clip_t": 0.2760261371731758,
+        "latency_s": 3.355849504470825,
+        "between_csd": 0.09365148822932194,
+        "between_dino": 0.016398103286822636,
+        "diversity": 0.9063485117706781,
+        "diversity_same_prompt": 0.5811697542667389,
+        "consistency_margin": 0.22670174036951113,
+        "dino_margin": 0.006480475227969389,
+        "per_code": {
+          "1024": {
+            "within_csd": 0.2563977614045143,
+            "within_dino": 0.010757327700654665
+          },
+          "271828": {
+            "within_csd": 0.38430869579315186,
+            "within_dino": 0.03499982932892939
+          }
+        },
+        "strength": 7.318414601838529
+      },
+      "1.8": {
+        "within_csd": 0.470987506210804,
+        "within_dino": 0.03924636426381767,
+        "clip_t": 0.24781199358403683,
+        "latency_s": 3.363622933626175,
+        "between_csd": 0.05622154187100629,
+        "between_dino": 0.02943417856780191,
+        "diversity": 0.9437784581289937,
+        "diversity_same_prompt": 0.7087647654116154,
+        "consistency_margin": 0.4147659643397977,
+        "dino_margin": 0.009812185696015756,
+        "per_code": {
+          "1024": {
+            "within_csd": 0.46768346428871155,
+            "within_dino": 0.028204828811188538
+          },
+          "271828": {
+            "within_csd": 0.4742915481328964,
+            "within_dino": 0.050287899716446795
+          }
+        },
+        "strength": 9.409390202363824
+      }
+    },
+    "verdicts": {
+      "1.0": "pass",
+      "1.4": "pass",
+      "1.8": "fails clip_t"
+    },
+    "scale": 1.4,
+    "norm": 4536.0,
+    "strength": 7.318414601838529
+  },
+  "probe_variant": {
+    "table": {
+      "1.0": {
+        "csd": 0.4006877467036247,
+        "dino": 0.03900820924900472,
+        "clip_t": 0.25708378106355667,
+        "latency_s": 3.4171188473701477,
+        "n": 4
+      },
+      "1.35": {
+        "csd": 0.4385289251804352,
+        "dino": 0.054569064639508724,
+        "clip_t": 0.2486117146909237,
+        "latency_s": 3.4099432229995728,
+        "n": 4
+      },
+      "1.75": {
+        "csd": 0.4231426790356636,
+        "dino": 0.06304503604769707,
+        "clip_t": 0.2216075286269188,
+        "latency_s": 3.4124196767807007,
+        "n": 4
+      }
+    },
+    "probe_winner": 1.35,
+    "old_strength": 5.59
+  },
+  "bench_a_v2": {
+    "sw": 1.35,
+    "all12": {
+      "csd": 0.3763861196736495,
+      "dino": 0.0568037525129815,
+      "clip_t": 0.2672753532727559,
+      "latency_s": 3.416546086470286,
+      "n": 12
+    },
+    "non_probe8": {
+      "csd": 0.3453147504478693,
+      "dino": 0.057921093655750155,
+      "clip_t": 0.2766071632504463,
+      "latency_s": 3.4170745611190796,
+      "n": 8
+    },
+    "per_style": {
+      "s04_h3_sunlit_storybook_gouache": {
+        "csd": 0.48573511838912964,
+        "dino": 0.10498665273189545,
+        "clip_t": 0.26484066247940063,
+        "latency_s": 3.411949634552002
+      },
+      "s10_illuminated_vellum_miniature": {
+        "csd": 0.32198217511177063,
+        "dino": 0.06292127817869186,
+        "clip_t": 0.20298761129379272,
+        "latency_s": 3.4165141582489014
+      },
+      "s17_swiss_international_poster": {
+        "csd": 0.5207077860832214,
+        "dino": 0.02308027446269989,
+        "clip_t": 0.25571104884147644,
+        "latency_s": 3.415365219116211
+      },
+      "s20_three_plate_letterpress": {
+        "csd": 0.35752174258232117,
+        "dino": 0.08208171278238297,
+        "clip_t": 0.28519323468208313,
+        "latency_s": 3.410290479660034
+      },
+      "s25_sumi_e_zen_ink_wash": {
+        "csd": 0.42569035291671753,
+        "dino": 0.027288075536489487,
+        "clip_t": 0.27090761065483093,
+        "latency_s": 3.4181275367736816
+      },
+      "s33_h3_retro_citypop_cel": {
+        "csd": 0.2534239590167999,
+        "dino": 0.09928816556930542,
+        "clip_t": 0.2841818034648895,
+        "latency_s": 3.410061836242676
+      },
+      "s35_european_ligne_claire": {
+        "csd": 0.4302785098552704,
+        "dino": 0.08131639659404755,
+        "clip_t": 0.3072713017463684,
+        "latency_s": 3.4153809547424316
+      },
+      "s43_cut_paper_shadowbox_diorama": {
+        "csd": 0.4122545123100281,
+        "dino": 0.04005476087331772,
+        "clip_t": 0.21021655201911926,
+        "latency_s": 3.423096179962158
+      },
+      "s52_kodak_aerochrome_infrared": {
+        "csd": 0.5168211460113525,
+        "dino": -0.010490920394659042,
+        "clip_t": 0.2668726444244385,
+        "latency_s": 3.4110677242279053
+      },
+      "s63_cyanotype_sun_photogram": {
+        "csd": 0.15471819043159485,
+        "dino": 0.04949220269918442,
+        "clip_t": 0.27074867486953735,
+        "latency_s": 3.409578800201416
+      },
+      "s74_dithered_32bit_lowpoly": {
+        "csd": 0.16135911643505096,
+        "dino": 0.13655167818069458,
+        "clip_t": 0.2826216220855713,
+        "latency_s": 3.4141528606414795
+      },
+      "s89_highkey_overexposed_minimal": {
+        "csd": 0.4761408269405365,
+        "dino": -0.014925247058272362,
+        "clip_t": 0.3057514727115631,
+        "latency_s": 3.442967653274536
+      }
+    },
+    "adopted": true
+  },
+  "variant_strength": {
+    "multiple_of_v1": 1.35,
+    "strength": 7.5465
+  },
+  "bench_b_default": {
+    "within_csd": 0.4412929092844327,
+    "within_dino": 0.018135314729685586,
+    "clip_t": 0.2691102805547416,
+    "latency_s": 3.371654734015465,
+    "between_csd": 0.23399686114308202,
+    "between_dino": 0.01503492173963293,
+    "diversity": 0.766003138856918,
+    "diversity_same_prompt": 0.46743594269667355,
+    "consistency_margin": 0.2072960481413507,
+    "dino_margin": 0.0031003929900526566,
+    "per_code": {
+      "42": {
+        "within_csd": 0.5751762688159943,
+        "within_dino": 0.006608165179689725
+      },
+      "1024": {
+        "within_csd": 0.2563977787892024,
+        "within_dino": 0.010757334219912687
+      },
+      "7777": {
+        "within_csd": 0.550982803106308,
+        "within_dino": 0.01622218235085408
+      },
+      "31415": {
+        "within_csd": 0.36799569924672443,
+        "within_dino": 0.018533997237682343
+      },
+      "99999": {
+        "within_csd": 0.4519401292006175,
+        "within_dino": 0.013022869980583588
+      },
+      "271828": {
+        "within_csd": 0.384308656056722,
+        "within_dino": 0.03499983483925462
+      },
+      "768519172": {
+        "within_csd": 0.32485657433668774,
+        "within_dino": 0.03322589583694935
+      },
+      "1337420": {
+        "within_csd": 0.6186853647232056,
+        "within_dino": 0.011712238192558289
+      }
+    },
+    "csd_to_own_nostyle": 0.43337202072143555,
+    "non_probe6": {
+      "within_csd": 0.4816061399049229,
+      "within_dino": 0.016554224796386227,
+      "clip_t": 0.26680499749879044,
+      "latency_s": 3.371656427780787,
+      "between_csd": 0.2759601232181821,
+      "between_dino": 0.013969652456904038,
+      "diversity": 0.7240398767818179,
+      "diversity_same_prompt": 0.4508032659689586,
+      "consistency_margin": 0.20564601668674082,
+      "dino_margin": 0.002584572339482189,
+      "per_code": {
+        "42": {
+          "within_csd": 0.5751762688159943,
+          "within_dino": 0.006608165179689725
+        },
+        "7777": {
+          "within_csd": 0.550982803106308,
+          "within_dino": 0.01622218235085408
+        },
+        "31415": {
+          "within_csd": 0.36799569924672443,
+          "within_dino": 0.018533997237682343
+        },
+        "99999": {
+          "within_csd": 0.4519401292006175,
+          "within_dino": 0.013022869980583588
+        },
+        "768519172": {
+          "within_csd": 0.32485657433668774,
+          "within_dino": 0.03322589583694935
+        },
+        "1337420": {
+          "within_csd": 0.6186853647232056,
+          "within_dino": 0.011712238192558289
+        }
+      }
+    },
+    "code_norms": {
+      "42": 3835.2314453125,
+      "1024": 4910.712890625,
+      "7777": 5086.5986328125,
+      "31415": 4925.56787109375,
+      "99999": 3879.60302734375,
+      "271828": 4243.29052734375,
+      "768519172": 4060.01220703125,
+      "1337420": 4788.947265625
+    }
+  },
+  "dials": {
+    "u10_desk": [
+      {
+        "style": "u10_user_sref_grid",
+        "caption": "A cluttered botanist's greenhouse desk overflowing with glass terrariums, brass calipers, leather notebooks, and exotic orchids.",
+        "sw": 0.0,
+        "arm": "c_dial_v2",
+        "name": "u10_desk__sw000",
+        "seed": 7005,
+        "path": "renders/c_dial_v2/u10_desk__sw000.png",
+        "latency_s": 3.3171167373657227,
+        "clip_t": 0.3686485290527344,
+        "csd": 0.031155221164226532,
+        "dino": 0.23555001616477966
+      },
+      {
+        "style": "u10_user_sref_grid",
+        "caption": "A cluttered botanist's greenhouse desk overflowing with glass terrariums, brass calipers, leather notebooks, and exotic orchids.",
+        "sw": 0.5,
+        "arm": "c_dial_v2",
+        "name": "u10_desk__sw050",
+        "seed": 7005,
+        "path": "renders/c_dial_v2/u10_desk__sw050.png",
+        "latency_s": 3.4110426902770996,
+        "clip_t": 0.3250211477279663,
+        "csd": 0.2937372326850891,
+        "dino": 0.260381817817688
+      },
+      {
+        "style": "u10_user_sref_grid",
+        "caption": "A cluttered botanist's greenhouse desk overflowing with glass terrariums, brass calipers, leather notebooks, and exotic orchids.",
+        "sw": 1.0,
+        "arm": "c_dial_v2",
+        "name": "u10_desk__sw100",
+        "seed": 7005,
+        "path": "renders/c_dial_v2/u10_desk__sw100.png",
+        "latency_s": 3.4021756649017334,
+        "clip_t": 0.2759725749492645,
+        "csd": 0.5009900331497192,
+        "dino": 0.2464904934167862
+      },
+      {
+        "style": "u10_user_sref_grid",
+        "caption": "A cluttered botanist's greenhouse desk overflowing with glass terrariums, brass calipers, leather notebooks, and exotic orchids.",
+        "sw": 1.5,
+        "arm": "c_dial_v2",
+        "name": "u10_desk__sw150",
+        "seed": 7005,
+        "path": "renders/c_dial_v2/u10_desk__sw150.png",
+        "latency_s": 3.405092239379883,
+        "clip_t": 0.2053435742855072,
+        "csd": 0.5724049210548401,
+        "dino": 0.23035579919815063
+      },
+      {
+        "style": "u10_user_sref_grid",
+        "caption": "A cluttered botanist's greenhouse desk overflowing with glass terrariums, brass calipers, leather notebooks, and exotic orchids.",
+        "sw": 2.0,
+        "arm": "c_dial_v2",
+        "name": "u10_desk__sw200",
+        "seed": 7005,
+        "path": "renders/c_dial_v2/u10_desk__sw200.png",
+        "latency_s": 3.4087090492248535,
+        "clip_t": 0.1529942750930786,
+        "csd": 0.497277170419693,
+        "dino": 0.150487020611763
+      }
+    ],
+    "s02_bench": [
+      {
+        "style": "s02_h3_dreamy_cerulean_gouache",
+        "caption": "A solitary astronaut sitting on a wooden park bench feeding pigeons at dusk, helmet tucked under one arm.",
+        "sw": 0.0,
+        "arm": "c_dial_v2",
+        "name": "s02_bench__sw000",
+        "seed": 7001,
+        "path": "renders/c_dial_v2/s02_bench__sw000.png",
+        "latency_s": 3.3223772048950195,
+        "clip_t": 0.3226677179336548,
+        "csd": -0.0013358043506741524,
+        "dino": 0.07287740707397461
+      },
+      {
+        "style": "s02_h3_dreamy_cerulean_gouache",
+        "caption": "A solitary astronaut sitting on a wooden park bench feeding pigeons at dusk, helmet tucked under one arm.",
+        "sw": 0.5,
+        "arm": "c_dial_v2",
+        "name": "s02_bench__sw050",
+        "seed": 7001,
+        "path": "renders/c_dial_v2/s02_bench__sw050.png",
+        "latency_s": 3.4131391048431396,
+        "clip_t": 0.3576246500015259,
+        "csd": 0.2371043562889099,
+        "dino": 0.14227719604969025
+      },
+      {
+        "style": "s02_h3_dreamy_cerulean_gouache",
+        "caption": "A solitary astronaut sitting on a wooden park bench feeding pigeons at dusk, helmet tucked under one arm.",
+        "sw": 1.0,
+        "arm": "c_dial_v2",
+        "name": "s02_bench__sw100",
+        "seed": 7001,
+        "path": "renders/c_dial_v2/s02_bench__sw100.png",
+        "latency_s": 3.4086062908172607,
+        "clip_t": 0.34923088550567627,
+        "csd": 0.34877175092697144,
+        "dino": 0.08228685706853867
+      },
+      {
+        "style": "s02_h3_dreamy_cerulean_gouache",
+        "caption": "A solitary astronaut sitting on a wooden park bench feeding pigeons at dusk, helmet tucked under one arm.",
+        "sw": 1.5,
+        "arm": "c_dial_v2",
+        "name": "s02_bench__sw150",
+        "seed": 7001,
+        "path": "renders/c_dial_v2/s02_bench__sw150.png",
+        "latency_s": 3.405832529067993,
+        "clip_t": 0.3359917998313904,
+        "csd": 0.4195983111858368,
+        "dino": 0.09958156198263168
+      },
+      {
+        "style": "s02_h3_dreamy_cerulean_gouache",
+        "caption": "A solitary astronaut sitting on a wooden park bench feeding pigeons at dusk, helmet tucked under one arm.",
+        "sw": 2.0,
+        "arm": "c_dial_v2",
+        "name": "s02_bench__sw200",
+        "seed": 7001,
+        "path": "renders/c_dial_v2/s02_bench__sw200.png",
+        "latency_s": 3.4067540168762207,
+        "clip_t": 0.32728931307792664,
+        "csd": 0.44161367416381836,
+        "dino": 0.11806847155094147
+      }
+    ],
+    "code271828_lighthouse": [
+      {
+        "caption": "a lone lighthouse on rocky cliffs at dusk",
+        "sw": 0.0,
+        "arm": "c_dial_v2",
+        "name": "code271828__sw000",
+        "seed": 4103,
+        "path": "renders/c_dial_v2/code271828__sw000.png",
+        "latency_s": 3.30180287361145,
+        "clip_t": 0.25942790508270264,
+        "csd_to_sw0": 1.0,
+        "csd_to_sw1": 0.5962701439857483
+      },
+      {
+        "caption": "a lone lighthouse on rocky cliffs at dusk",
+        "sw": 0.5,
+        "arm": "c_dial_v2",
+        "name": "code271828__sw050",
+        "seed": 4103,
+        "path": "renders/c_dial_v2/code271828__sw050.png",
+        "latency_s": 3.3814167976379395,
+        "clip_t": 0.25561845302581787,
+        "csd_to_sw0": 0.925782322883606,
+        "csd_to_sw1": 0.6407138109207153
+      },
+      {
+        "caption": "a lone lighthouse on rocky cliffs at dusk",
+        "sw": 1.0,
+        "arm": "c_dial_v2",
+        "name": "code271828__sw100",
+        "seed": 4103,
+        "path": "renders/c_dial_v2/code271828__sw100.png",
+        "latency_s": 3.3867056369781494,
+        "clip_t": 0.17882801592350006,
+        "csd_to_sw0": 0.5962701439857483,
+        "csd_to_sw1": 1.0
+      },
+      {
+        "caption": "a lone lighthouse on rocky cliffs at dusk",
+        "sw": 1.5,
+        "arm": "c_dial_v2",
+        "name": "code271828__sw150",
+        "seed": 4103,
+        "path": "renders/c_dial_v2/code271828__sw150.png",
+        "latency_s": 3.3872148990631104,
+        "clip_t": 0.1832742989063263,
+        "csd_to_sw0": 0.33074960112571716,
+        "csd_to_sw1": 0.7141475677490234
+      },
+      {
+        "caption": "a lone lighthouse on rocky cliffs at dusk",
+        "sw": 2.0,
+        "arm": "c_dial_v2",
+        "name": "code271828__sw200",
+        "seed": 4103,
+        "path": "renders/c_dial_v2/code271828__sw200.png",
+        "latency_s": 3.396348476409912,
+        "clip_t": 0.16411016881465912,
+        "csd_to_sw0": 0.20630455017089844,
+        "csd_to_sw1": 0.586153507232666
+      }
+    ]
+  },
+  "peak_allocated_gib": 29.92789316177368,
+  "cli_smoke": {
+    "ok": true,
+    "max_abs_diff": 37,
+    "mean_abs_diff": 0.26093659577546297
+  },
+  "wall_s": 641.4998738765717,
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "bench_b_compare": {
+    "lyra_reused": {
+      "within_csd": 0.47095194458961487,
+      "within_dino": 0.046425074338912964,
+      "between_csd": 0.17492783069610596,
+      "diversity": 0.825072169303894,
+      "diversity_same_prompt": 0.5476040840148926,
+      "consistency_margin": 0.2960241138935089,
+      "clip_t": 0.2716555488295853,
+      "csd_to_own_nostyle": 0.5847823023796082
+    },
+    "chameleon_fisher_v1": {
+      "within_csd": 0.3090135455131531,
+      "within_dino": 0.02308792807161808,
+      "between_csd": 0.18407310545444489,
+      "diversity": 0.8159268945455551,
+      "diversity_same_prompt": 0.42655616998672485,
+      "consistency_margin": 0.12494044005870819,
+      "clip_t": 0.28465302055701613,
+      "csd_to_own_nostyle": 0.5333151817321777
+    },
+    "chameleon_default_v2": {
+      "within_csd": 0.4412929092844327,
+      "within_dino": 0.018135314729685586,
+      "between_csd": 0.23399686114308202,
+      "diversity": 0.766003138856918,
+      "diversity_same_prompt": 0.46743594269667355,
+      "consistency_margin": 0.2072960481413507,
+      "clip_t": 0.2691102805547416,
+      "csd_to_own_nostyle": 0.43337202072143555
+    }
+  }
+}

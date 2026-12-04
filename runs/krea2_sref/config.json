@@ -1,0 +1,97 @@
+{
+  "platform": "colab",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "total_gib": 39.4935302734375,
+  "model": "krea/Krea-2-Turbo",
+  "model_revision": "98e0fe118d17c9e3547fbb2e25acdbae2cadf7c7",
+  "raw_revision_encoder_vae": "6b0ece7fffb640c5e3bcbe0a7f10f66b8e60a603",
+  "ostris_revision": "269e1e4266b89bbabdc64a4f8cebfa0b7254078a",
+  "processor_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "lyra_revision": "519c74bb27afae246f2fe8182f419210866c2cde",
+  "dataset": "tensorkelechi/krea2-style-refs",
+  "dataset_revision": "989934cee637f39dfd7be5107a691be408327a71",
+  "dtype": "bf16",
+  "stats_dtype": "fp32 (gram accumulated fp64)",
+  "resolution": 768,
+  "steps": 8,
+  "guidance_scale": 0.0,
+  "fit": "219 train styles / 883 images; all 18 eval styles excluded",
+  "fit_choice": "r and reg by between/within on the 28 images of the 6 non-locked eval styles",
+  "picture": "256x384 lanczos, lyra PICTURE template, 108 tokens",
+  "probe": [
+    "s10_illuminated_vellum_miniature",
+    "s04_h3_sunlit_storybook_gouache",
+    "s17_swiss_international_poster",
+    "s25_sumi_e_zen_ink_wash"
+  ],
+  "codes": [
+    42,
+    1024,
+    7777,
+    31415,
+    99999,
+    271828,
+    768519172,
+    1337420
+  ],
+  "prompts": {
+    "fox": [
+      "a red fox sitting on a snowy stone bridge",
+      4101
+    ],
+    "espresso": [
+      "an espresso machine on a sunlit marble counter",
+      4102
+    ],
+    "lighthouse": [
+      "a lone lighthouse on rocky cliffs at dusk",
+      4103
+    ],
+    "bicycle": [
+      "a vintage bicycle leaned against a brick wall",
+      4104
+    ]
+  },
+  "grid_r": [
+    128,
+    256,
+    300
+  ],
+  "grid_reg": [
+    0.03,
+    0.1,
+    0.3,
+    1.0
+  ],
+  "gates": {
+    "dino_max": 0.14,
+    "clip_t_min": 0.23
+  },
+  "arms": {
+    "lyra": "stock turbo (adapter disabled), sref_image + sref_space_variant, strength 6, loosen 0",
+    "lyra_codes": "stock turbo, sref_space, strength 6",
+    "chameleon": "turbo + ostris lora, 108 tokens, no vae",
+    "raw108": "turbo + ostris lora, uncompressed 108 picture tokens appended (ceiling of the compression)",
+    "vlm_only": "turbo + ostris lora, picture in the vlm prompt (384^2), no vae latents",
+    "base": "stock turbo, no style",
+    "lora_only": "turbo + ostris lora, no style"
+  },
+  "judges": "chameleon.judges csd / dinov2-base / clip vit-l-14, fp32, tf32 off",
+  "latency_scope": "synchronized batch-one pipeline call with precomputed text: 8 steps + decode; picture read time reported separately",
+  "script_sha256": "05d83c07331a48e6cbbc5a9d80441ad03758f49555f59683a4f26c0efbcc5da2",
+  "module_sha256": "97a799dae83cf6aafae059976aca21add88519077815e9faf50f3c143ecd5df8",
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "diffusers": "0.43.0",
+    "transformers": "5.24.1",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0",
+    "numpy": "2.4.6"
+  },
+  "ostris_wrapped_linears": {
+    "text_fusion": 32,
+    "txt_in": 0,
+    "transformer_blocks": 224,
+    "total": 256
+  }
+}
