@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import argparse
 import sys
-from collections.abc import Iterator, Sequence
+from collections.abc import Iterator, Mapping, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass, replace
 from pathlib import Path
@@ -337,21 +337,66 @@ def sref_blend(space: SrefSpace, items: Sequence[tuple[int | np.ndarray, float]]
 # ---- model -------------------------------------------------------------------------------------------------------
 
 
+def fast_patch_embed(encoder: Any) -> None:
+    """Swap Qwen3-VL's patch Conv3d (kernel == stride) for the same weights as a linear, in place; idempotent.
+
+    on torch 2.9 / cudnn < 9.15 the bf16 Conv3d falls back to aten::slow_conv_dilated3d (~2.6 s per picture on an
+    a40). everything else stays the stock hugging face forward, so only this one op changes.
+    """
+    import math
+
+    import torch
+
+    embed = encoder.visual.patch_embed
+    conv = embed.proj
+    if not isinstance(conv, torch.nn.Conv3d):
+        return
+    if (tuple(conv.kernel_size) != tuple(conv.stride) or any(conv.padding) or conv.groups != 1
+            or any(d != 1 for d in conv.dilation)):
+        raise ValueError("patch embedding is not a plain stride == kernel conv")
+
+    class FlatLinear(torch.nn.Linear):
+        """Linear over a flattened [n, c, t, p, p] patch, shaped like the conv's [n, out, 1, 1, 1] output.
+
+        the bias is fused into the matmul (one rounding): on an a40 this matches the stock bf16 conv in 99.96% of
+        outputs (max abs diff .004), a separately added bias in only 67% (max .031).
+        """
+
+        def forward(self, x: Any) -> Any:
+            return super().forward(x.flatten(1))[:, :, None, None, None]
+
+    linear = FlatLinear(conv.in_channels * math.prod(conv.kernel_size), conv.out_channels, bias=conv.bias is not None,
+                        device=conv.weight.device, dtype=conv.weight.dtype)
+    with torch.no_grad():
+        linear.weight.copy_(conv.weight.reshape(conv.out_channels, -1))
+        if conv.bias is not None:
+            linear.bias.copy_(conv.bias)
+    embed.proj = linear
+
+
+def picture_states_batch(pipe: Any, inputs: Mapping[str, Any]) -> Any:
+    """Batched Qwen3-VL taps [b, 108, 12, 2560] from processor outputs of PICTURE at PICTURE_SIZE (stock forward)."""
+    import torch
+
+    encoder = pipe.text_encoder
+    fast_patch_embed(encoder)
+    moved = {k: v.to(encoder.device, encoder.dtype) if v.is_floating_point() else v.to(encoder.device)
+             for k, v in inputs.items()}
+    hidden = encoder(**moved, output_hidden_states=True).hidden_states
+    states = torch.stack([hidden[i] for i in LAYERS], dim=2)[:, PREFIX:]
+    if states.shape[1] != TOKENS:
+        raise ValueError(f"expected {TOKENS} picture tokens, got {states.shape[1]}")
+    return states
+
+
 def picture_states(pipe: Any, image: Image.Image) -> Any:
     """Qwen3-VL taps [108, 12, 2560] of a picture in lyra's template, 256x384 lanczos."""
     import torch
 
     im = image.convert("RGB").resize(PICTURE_SIZE, Image.Resampling.LANCZOS)
     pixels = torch.from_numpy(np.asarray(im).astype(np.float32) / 255).permute(2, 0, 1)
-    encoder = pipe.text_encoder
-    inputs = pipe.vl_processor(text=[PICTURE], images=[pixels], return_tensors="pt", do_rescale=False)
-    inputs = {k: v.to(encoder.device, encoder.dtype) if v.is_floating_point() else v.to(encoder.device)
-              for k, v in inputs.items()}
-    hidden = encoder(**inputs, output_hidden_states=True).hidden_states
-    states = torch.stack([hidden[i] for i in LAYERS], dim=2)[0, PREFIX:]
-    if states.shape[0] != TOKENS:
-        raise ValueError(f"expected {TOKENS} picture tokens, got {states.shape[0]}")
-    return states
+    return picture_states_batch(pipe, pipe.vl_processor(text=[PICTURE], images=[pixels], return_tensors="pt",
+                                                        do_rescale=False))[0]
 
 
 def style_tokens(dit: Any, states: Any) -> Any:
