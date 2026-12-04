@@ -1,0 +1,9 @@
+{
+  "platform": "runpod",
+  "gpu": "NVIDIA A40 secure",
+  "rate_usd_per_hr": 0.59,
+  "runtime_minutes": 44.07,
+  "usd": 0.4193,
+  "note": "one pod served the showcase and the gate run; ledger runs/krea2_sref_showcase/runpod/runpod_spend.jsonl",
+  "pod_terminated": true
+}

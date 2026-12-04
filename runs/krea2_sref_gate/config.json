@@ -1,0 +1,374 @@
+{
+  "platform": "runpod",
+  "gpu": "NVIDIA A40",
+  "total_gib": 44.423828125,
+  "model": "krea/Krea-2-Turbo",
+  "model_revision": "98e0fe118d17c9e3547fbb2e25acdbae2cadf7c7",
+  "raw_revision_encoder_vae": "6b0ece7fffb640c5e3bcbe0a7f10f66b8e60a603",
+  "ostris_revision": "269e1e4266b89bbabdc64a4f8cebfa0b7254078a",
+  "processor_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "dtype": "bf16",
+  "stats_dtype": "fp32, tf32 off in the judges",
+  "resolution": 768,
+  "steps": 8,
+  "guidance_scale": 0.0,
+  "sw": 1.5,
+  "arms": {
+    "baseline": [
+      0,
+      0
+    ],
+    "blocks": [
+      0,
+      10
+    ],
+    "steps": [
+      2,
+      0
+    ],
+    "both": [
+      2,
+      10
+    ]
+  },
+  "codes": [
+    80801,
+    515099,
+    902104,
+    1415926,
+    333777,
+    884210,
+    271828
+  ],
+  "styles": [
+    "s10_illuminated_vellum_miniature",
+    "s04_h3_sunlit_storybook_gouache",
+    "s17_swiss_international_poster",
+    "s25_sumi_e_zen_ink_wash"
+  ],
+  "prompts": {
+    "fox": [
+      "a red fox sitting on a snowy stone bridge",
+      4101
+    ],
+    "espresso": [
+      "an espresso machine on a sunlit marble counter",
+      4102
+    ],
+    "lighthouse": [
+      "a lone lighthouse on rocky cliffs at dusk",
+      4103
+    ],
+    "bicycle": [
+      "a vintage bicycle leaned against a brick wall",
+      4104
+    ]
+  },
+  "cases": [
+    {
+      "name": "80801__fox",
+      "code": 80801,
+      "prompt": "fox",
+      "caption": "a red fox sitting on a snowy stone bridge",
+      "seed": 4101,
+      "kind": "code"
+    },
+    {
+      "name": "80801__espresso",
+      "code": 80801,
+      "prompt": "espresso",
+      "caption": "an espresso machine on a sunlit marble counter",
+      "seed": 4102,
+      "kind": "code"
+    },
+    {
+      "name": "80801__lighthouse",
+      "code": 80801,
+      "prompt": "lighthouse",
+      "caption": "a lone lighthouse on rocky cliffs at dusk",
+      "seed": 4103,
+      "kind": "code"
+    },
+    {
+      "name": "80801__bicycle",
+      "code": 80801,
+      "prompt": "bicycle",
+      "caption": "a vintage bicycle leaned against a brick wall",
+      "seed": 4104,
+      "kind": "code"
+    },
+    {
+      "name": "515099__fox",
+      "code": 515099,
+      "prompt": "fox",
+      "caption": "a red fox sitting on a snowy stone bridge",
+      "seed": 4101,
+      "kind": "code"
+    },
+    {
+      "name": "515099__espresso",
+      "code": 515099,
+      "prompt": "espresso",
+      "caption": "an espresso machine on a sunlit marble counter",
+      "seed": 4102,
+      "kind": "code"
+    },
+    {
+      "name": "515099__lighthouse",
+      "code": 515099,
+      "prompt": "lighthouse",
+      "caption": "a lone lighthouse on rocky cliffs at dusk",
+      "seed": 4103,
+      "kind": "code"
+    },
+    {
+      "name": "515099__bicycle",
+      "code": 515099,
+      "prompt": "bicycle",
+      "caption": "a vintage bicycle leaned against a brick wall",
+      "seed": 4104,
+      "kind": "code"
+    },
+    {
+      "name": "902104__fox",
+      "code": 902104,
+      "prompt": "fox",
+      "caption": "a red fox sitting on a snowy stone bridge",
+      "seed": 4101,
+      "kind": "code"
+    },
+    {
+      "name": "902104__espresso",
+      "code": 902104,
+      "prompt": "espresso",
+      "caption": "an espresso machine on a sunlit marble counter",
+      "seed": 4102,
+      "kind": "code"
+    },
+    {
+      "name": "902104__lighthouse",
+      "code": 902104,
+      "prompt": "lighthouse",
+      "caption": "a lone lighthouse on rocky cliffs at dusk",
+      "seed": 4103,
+      "kind": "code"
+    },
+    {
+      "name": "902104__bicycle",
+      "code": 902104,
+      "prompt": "bicycle",
+      "caption": "a vintage bicycle leaned against a brick wall",
+      "seed": 4104,
+      "kind": "code"
+    },
+    {
+      "name": "1415926__fox",
+      "code": 1415926,
+      "prompt": "fox",
+      "caption": "a red fox sitting on a snowy stone bridge",
+      "seed": 4101,
+      "kind": "code"
+    },
+    {
+      "name": "1415926__espresso",
+      "code": 1415926,
+      "prompt": "espresso",
+      "caption": "an espresso machine on a sunlit marble counter",
+      "seed": 4102,
+      "kind": "code"
+    },
+    {
+      "name": "1415926__lighthouse",
+      "code": 1415926,
+      "prompt": "lighthouse",
+      "caption": "a lone lighthouse on rocky cliffs at dusk",
+      "seed": 4103,
+      "kind": "code"
+    },
+    {
+      "name": "1415926__bicycle",
+      "code": 1415926,
+      "prompt": "bicycle",
+      "caption": "a vintage bicycle leaned against a brick wall",
+      "seed": 4104,
+      "kind": "code"
+    },
+    {
+      "name": "333777__fox",
+      "code": 333777,
+      "prompt": "fox",
+      "caption": "a red fox sitting on a snowy stone bridge",
+      "seed": 4101,
+      "kind": "code"
+    },
+    {
+      "name": "333777__espresso",
+      "code": 333777,
+      "prompt": "espresso",
+      "caption": "an espresso machine on a sunlit marble counter",
+      "seed": 4102,
+      "kind": "code"
+    },
+    {
+      "name": "333777__lighthouse",
+      "code": 333777,
+      "prompt": "lighthouse",
+      "caption": "a lone lighthouse on rocky cliffs at dusk",
+      "seed": 4103,
+      "kind": "code"
+    },
+    {
+      "name": "333777__bicycle",
+      "code": 333777,
+      "prompt": "bicycle",
+      "caption": "a vintage bicycle leaned against a brick wall",
+      "seed": 4104,
+      "kind": "code"
+    },
+    {
+      "name": "884210__fox",
+      "code": 884210,
+      "prompt": "fox",
+      "caption": "a red fox sitting on a snowy stone bridge",
+      "seed": 4101,
+      "kind": "code"
+    },
+    {
+      "name": "884210__espresso",
+      "code": 884210,
+      "prompt": "espresso",
+      "caption": "an espresso machine on a sunlit marble counter",
+      "seed": 4102,
+      "kind": "code"
+    },
+    {
+      "name": "884210__lighthouse",
+      "code": 884210,
+      "prompt": "lighthouse",
+      "caption": "a lone lighthouse on rocky cliffs at dusk",
+      "seed": 4103,
+      "kind": "code"
+    },
+    {
+      "name": "884210__bicycle",
+      "code": 884210,
+      "prompt": "bicycle",
+      "caption": "a vintage bicycle leaned against a brick wall",
+      "seed": 4104,
+      "kind": "code"
+    },
+    {
+      "name": "271828__fox",
+      "code": 271828,
+      "prompt": "fox",
+      "caption": "a red fox sitting on a snowy stone bridge",
+      "seed": 4101,
+      "kind": "code"
+    },
+    {
+      "name": "271828__espresso",
+      "code": 271828,
+      "prompt": "espresso",
+      "caption": "an espresso machine on a sunlit marble counter",
+      "seed": 4102,
+      "kind": "code"
+    },
+    {
+      "name": "271828__lighthouse",
+      "code": 271828,
+      "prompt": "lighthouse",
+      "caption": "a lone lighthouse on rocky cliffs at dusk",
+      "seed": 4103,
+      "kind": "code"
+    },
+    {
+      "name": "271828__bicycle",
+      "code": 271828,
+      "prompt": "bicycle",
+      "caption": "a vintage bicycle leaned against a brick wall",
+      "seed": 4104,
+      "kind": "code"
+    },
+    {
+      "name": "s10_illuminated_vellum_miniature__locked",
+      "style": "s10_illuminated_vellum_miniature",
+      "prompt": "locked",
+      "caption": "An octopus sits among rocks and seaweed, with a conch shell nearby.",
+      "seed": 307968117,
+      "kind": "image"
+    },
+    {
+      "name": "s10_illuminated_vellum_miniature__lighthouse",
+      "style": "s10_illuminated_vellum_miniature",
+      "prompt": "lighthouse",
+      "caption": "a lone lighthouse on rocky cliffs at dusk",
+      "seed": 4103,
+      "kind": "image"
+    },
+    {
+      "name": "s04_h3_sunlit_storybook_gouache__locked",
+      "style": "s04_h3_sunlit_storybook_gouache",
+      "prompt": "locked",
+      "caption": "A person stands on a wooden floor inside a fencing hall, holding a fencing sword in one hand and a fencing mask under the other arm.",
+      "seed": 67514232,
+      "kind": "image"
+    },
+    {
+      "name": "s04_h3_sunlit_storybook_gouache__lighthouse",
+      "style": "s04_h3_sunlit_storybook_gouache",
+      "prompt": "lighthouse",
+      "caption": "a lone lighthouse on rocky cliffs at dusk",
+      "seed": 4103,
+      "kind": "image"
+    },
+    {
+      "name": "s17_swiss_international_poster__locked",
+      "style": "s17_swiss_international_poster",
+      "prompt": "locked",
+      "caption": "A brass kettle stands behind a plate holding four cut figs, which sits on a striped cloth, with a glass of liquid beside it, all arranged on a surface divided into rectangular sections.",
+      "seed": 828968554,
+      "kind": "image"
+    },
+    {
+      "name": "s17_swiss_international_poster__lighthouse",
+      "style": "s17_swiss_international_poster",
+      "prompt": "lighthouse",
+      "caption": "a lone lighthouse on rocky cliffs at dusk",
+      "seed": 4103,
+      "kind": "image"
+    },
+    {
+      "name": "s25_sumi_e_zen_ink_wash__locked",
+      "style": "s25_sumi_e_zen_ink_wash",
+      "prompt": "locked",
+      "caption": "A fox stands on a fallen log, facing right, with tall grasses surrounding it on both sides. The log lies horizontally across the foreground, with the fox positioned near its center.",
+      "seed": 145537090,
+      "kind": "image"
+    },
+    {
+      "name": "s25_sumi_e_zen_ink_wash__lighthouse",
+      "style": "s25_sumi_e_zen_ink_wash",
+      "prompt": "lighthouse",
+      "caption": "a lone lighthouse on rocky cliffs at dusk",
+      "seed": 4103,
+      "kind": "image"
+    }
+  ],
+  "spaces_sha256": {
+    "chameleon_sref_space.npz": "0fc8d31526f700a22353f7e73f4ddc25ed61d41db6a57c90b87de99d487d20aa",
+    "chameleon_sref_image.npz": "020e59f689c9fef3c3b2a2b9a293835c93704eaca3774bed15672291c0a40e14",
+    "chameleon_sref_default.npz": "cd7fd0011ee5c4874480fed6265d046956a5eb2091e06855247465aa89ee7892"
+  },
+  "script_sha256": "ae9ce6f9068a0431d5b815287ee45ff6961313bbe293ddb0379de8a32787c447",
+  "module_sha256": "3638aa2bf02e92242f2062da9442c6b2c03aa87d7007cc949b0ee8802c0811ca",
+  "packages": {
+    "torch": "2.9.1+cu128",
+    "diffusers": "0.43.0",
+    "transformers": "5.24.1",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0",
+    "numpy": "2.5.5"
+  },
+  "judges": "chameleon.judges csd / dinov2-base / clip vit-l-14",
+  "expectation": "gating blocks 10-27 did not reduce copying in phase 0 or the v3 cfg diagnostic: a null is plausible"
+}

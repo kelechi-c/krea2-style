@@ -1,0 +1,674 @@
+{
+  "picture": [
+    {
+      "name": "s01_1",
+      "style": "s01",
+      "label": "red night cel",
+      "caption": "a suit of samurai armor displayed in a quiet cedar alcove",
+      "scene": 1,
+      "seed": 6001,
+      "path": "renders/picture/s01_1.png",
+      "latency_s": 7.589699745178223,
+      "clip_t": 0.2954977750778198,
+      "csd": 0.41372889280319214,
+      "csd_other_refs": 0.3425332287947337,
+      "dino": 0.017999723553657532,
+      "dino_other_refs": 0.053022412583231926
+    },
+    {
+      "name": "s01_2",
+      "style": "s01",
+      "label": "red night cel",
+      "caption": "glowing jellyfish rising through a midnight kelp forest",
+      "scene": 2,
+      "seed": 6002,
+      "path": "renders/picture/s01_2.png",
+      "latency_s": 7.022951602935791,
+      "clip_t": 0.28033727407455444,
+      "csd": 0.46044254302978516,
+      "csd_other_refs": 0.2545414373278618,
+      "dino": 0.013075033202767372,
+      "dino_other_refs": 0.03923387676477432
+    },
+    {
+      "name": "s02_1",
+      "style": "s02",
+      "label": "abstract impasto",
+      "caption": "hot air balloons drifting over the valleys of Cappadocia",
+      "scene": 1,
+      "seed": 6003,
+      "path": "renders/picture/s02_1.png",
+      "latency_s": 7.057256698608398,
+      "clip_t": 0.2241884171962738,
+      "csd": 0.5726200342178345,
+      "csd_other_refs": 0.15120227386554083,
+      "dino": 0.18815791606903076,
+      "dino_other_refs": 0.09556918616096179
+    },
+    {
+      "name": "s02_2",
+      "style": "s02",
+      "label": "abstract impasto",
+      "caption": "a blacksmith hammering glowing iron as sparks fly in a dim forge",
+      "scene": 2,
+      "seed": 6004,
+      "path": "renders/picture/s02_2.png",
+      "latency_s": 7.0619189739227295,
+      "clip_t": 0.3041388988494873,
+      "csd": 0.4227753281593323,
+      "csd_other_refs": 0.1392978772521019,
+      "dino": 0.21674902737140656,
+      "dino_other_refs": 0.11066539299984773
+    },
+    {
+      "name": "s03_1",
+      "style": "s03",
+      "label": "chalk gouache",
+      "caption": "a Venetian glassblower shaping molten amber glass beside the furnace",
+      "scene": 1,
+      "seed": 6005,
+      "path": "renders/picture/s03_1.png",
+      "latency_s": 7.062935829162598,
+      "clip_t": 0.2563263773918152,
+      "csd": 0.6356678009033203,
+      "csd_other_refs": 0.3364677965641022,
+      "dino": 0.13016270101070404,
+      "dino_other_refs": 0.11362999565899372
+    },
+    {
+      "name": "s03_2",
+      "style": "s03",
+      "label": "chalk gouache",
+      "caption": "a vintage red Lisbon tram climbing a narrow street in the rain",
+      "scene": 2,
+      "seed": 6006,
+      "path": "renders/picture/s03_2.png",
+      "latency_s": 7.063236951828003,
+      "clip_t": 0.2596747577190399,
+      "csd": 0.6261062026023865,
+      "csd_other_refs": 0.3728458513816198,
+      "dino": -0.022795578464865685,
+      "dino_other_refs": 0.005516830614457528
+    },
+    {
+      "name": "s04_1",
+      "style": "s04",
+      "label": "retro cel scenery",
+      "caption": "a deep-sea diver inspecting a sunken brass astrolabe on the seabed",
+      "scene": 1,
+      "seed": 6007,
+      "path": "renders/picture/s04_1.png",
+      "latency_s": 7.23445987701416,
+      "clip_t": 0.2648405134677887,
+      "csd": 0.2557808458805084,
+      "csd_other_refs": 0.11519694744298856,
+      "dino": -0.023099340498447418,
+      "dino_other_refs": 0.015365785111983617
+    },
+    {
+      "name": "s04_2",
+      "style": "s04",
+      "label": "retro cel scenery",
+      "caption": "a sourdough baker dusting round loaves in a sunlit stone bakery",
+      "scene": 2,
+      "seed": 6008,
+      "path": "renders/picture/s04_2.png",
+      "latency_s": 7.238636016845703,
+      "clip_t": 0.240791916847229,
+      "csd": 0.2714279592037201,
+      "csd_other_refs": 0.09739732717474302,
+      "dino": 0.12685655057430267,
+      "dino_other_refs": 0.05391223859041929
+    },
+    {
+      "name": "s05_1",
+      "style": "s05",
+      "label": "surreal pastel blue",
+      "caption": "a grand pipe organ inside a sunlit cathedral",
+      "scene": 1,
+      "seed": 6009,
+      "path": "renders/picture/s05_1.png",
+      "latency_s": 7.077263116836548,
+      "clip_t": 0.27736401557922363,
+      "csd": 0.3706970810890198,
+      "csd_other_refs": 0.135255175208052,
+      "dino": 0.022813575342297554,
+      "dino_other_refs": 0.001798003353178501
+    },
+    {
+      "name": "s05_2",
+      "style": "s05",
+      "label": "surreal pastel blue",
+      "caption": "a gondola gliding past crumbling ochre palazzos",
+      "scene": 2,
+      "seed": 6010,
+      "path": "renders/picture/s05_2.png",
+      "latency_s": 7.086934566497803,
+      "clip_t": 0.2293972671031952,
+      "csd": 0.5959296226501465,
+      "csd_other_refs": 0.31758923729260763,
+      "dino": 0.09295905381441116,
+      "dino_other_refs": 0.047437539075811705
+    },
+    {
+      "name": "s06_1",
+      "style": "s06",
+      "label": "blue noir photo",
+      "caption": "a snow leopard resting on a slab of slate in misty Himalayan peaks",
+      "scene": 1,
+      "seed": 6011,
+      "path": "renders/picture/s06_1.png",
+      "latency_s": 7.097275257110596,
+      "clip_t": 0.24188834428787231,
+      "csd": 0.31893110275268555,
+      "csd_other_refs": 0.06734890465935071,
+      "dino": 0.021078769117593765,
+      "dino_other_refs": 0.02308436172703902
+    },
+    {
+      "name": "s06_2",
+      "style": "s06",
+      "label": "blue noir photo",
+      "caption": "a street violinist playing under autumn ginkgo trees",
+      "scene": 2,
+      "seed": 6012,
+      "path": "renders/picture/s06_2.png",
+      "latency_s": 7.104816913604736,
+      "clip_t": 0.2149452269077301,
+      "csd": 0.3552669882774353,
+      "csd_other_refs": 0.0120355228583018,
+      "dino": 0.031039729714393616,
+      "dino_other_refs": 0.04835524434844653
+    },
+    {
+      "name": "s07_1",
+      "style": "s07",
+      "label": "soft pastel",
+      "caption": "a cellist practicing alone in an empty sunlit conservatory",
+      "scene": 1,
+      "seed": 6013,
+      "path": "renders/picture/s07_1.png",
+      "latency_s": 7.106880187988281,
+      "clip_t": 0.3236073851585388,
+      "csd": 0.6908203363418579,
+      "csd_other_refs": 0.3067234834035238,
+      "dino": 0.08280973881483078,
+      "dino_other_refs": 0.07852319423109293
+    },
+    {
+      "name": "s07_2",
+      "style": "s07",
+      "label": "soft pastel",
+      "caption": "a tailor's cutting table with silk bolts and brass shears",
+      "scene": 2,
+      "seed": 6014,
+      "path": "renders/picture/s07_2.png",
+      "latency_s": 7.109205722808838,
+      "clip_t": 0.22148719429969788,
+      "csd": 0.7006235718727112,
+      "csd_other_refs": 0.288391150534153,
+      "dino": 0.09689334779977798,
+      "dino_other_refs": 0.08065027023355166
+    },
+    {
+      "name": "s08_1",
+      "style": "s08",
+      "label": "red black ink",
+      "caption": "a potter throwing a tall cobalt vase on a wheel",
+      "scene": 1,
+      "seed": 6015,
+      "path": "renders/picture/s08_1.png",
+      "latency_s": 7.111470699310303,
+      "clip_t": 0.22507505118846893,
+      "csd": 0.5517410635948181,
+      "csd_other_refs": 0.3152895264327526,
+      "dino": 0.11427716910839081,
+      "dino_other_refs": 0.07518533167118828
+    },
+    {
+      "name": "s08_2",
+      "style": "s08",
+      "label": "red black ink",
+      "caption": "a humpback whale breaching beneath the northern lights",
+      "scene": 2,
+      "seed": 6016,
+      "path": "renders/picture/s08_2.png",
+      "latency_s": 7.108354091644287,
+      "clip_t": 0.1892092078924179,
+      "csd": 0.6237170100212097,
+      "csd_other_refs": 0.33877890606721245,
+      "dino": 0.10614888370037079,
+      "dino_other_refs": 0.05870250587662061
+    },
+    {
+      "name": "s09_1",
+      "style": "s09",
+      "label": "geometric poster",
+      "caption": "a spiral staircase winding through a sunlit greenhouse library",
+      "scene": 1,
+      "seed": 6017,
+      "path": "renders/picture/s09_1.png",
+      "latency_s": 7.114721775054932,
+      "clip_t": 0.2789280414581299,
+      "csd": 0.530785083770752,
+      "csd_other_refs": 0.31818283001581826,
+      "dino": 0.13340136408805847,
+      "dino_other_refs": 0.08129300127426783
+    },
+    {
+      "name": "s09_2",
+      "style": "s09",
+      "label": "geometric poster",
+      "caption": "a vintage yellow biplane flying over terraced vineyards",
+      "scene": 2,
+      "seed": 6018,
+      "path": "renders/picture/s09_2.png",
+      "latency_s": 7.1063878536224365,
+      "clip_t": 0.2891860604286194,
+      "csd": 0.5698825120925903,
+      "csd_other_refs": 0.26387102405230206,
+      "dino": 0.13888831436634064,
+      "dino_other_refs": 0.05245874132961035
+    },
+    {
+      "name": "s10_1",
+      "style": "s10",
+      "label": "crimson toile",
+      "caption": "a koi pond under weeping willow blossoms",
+      "scene": 1,
+      "seed": 6019,
+      "path": "renders/picture/s10_1.png",
+      "latency_s": 7.109096050262451,
+      "clip_t": 0.23592478036880493,
+      "csd": 0.26722440123558044,
+      "csd_other_refs": 0.14546694171925387,
+      "dino": 0.19724181294441223,
+      "dino_other_refs": 0.12205496827761332
+    },
+    {
+      "name": "s10_2",
+      "style": "s10",
+      "label": "crimson toile",
+      "caption": "a steam locomotive crossing a snowy stone viaduct",
+      "scene": 2,
+      "seed": 6020,
+      "path": "renders/picture/s10_2.png",
+      "latency_s": 7.104899883270264,
+      "clip_t": 0.2566513419151306,
+      "csd": 0.4421656131744385,
+      "csd_other_refs": 0.19327532375852266,
+      "dino": 0.09508159756660461,
+      "dino_other_refs": 0.038980849335591
+    },
+    {
+      "name": "s11_1",
+      "style": "s11",
+      "label": "red teal blur",
+      "caption": "a surfer carrying a board across a misty black sand beach",
+      "scene": 1,
+      "seed": 6021,
+      "path": "renders/picture/s11_1.png",
+      "latency_s": 7.102497816085815,
+      "clip_t": 0.320117712020874,
+      "csd": 0.405486524105072,
+      "csd_other_refs": 0.1321051993096868,
+      "dino": 0.09754666686058044,
+      "dino_other_refs": 0.05696908223132292
+    },
+    {
+      "name": "s11_2",
+      "style": "s11",
+      "label": "red teal blur",
+      "caption": "a desert astronomer beside a large copper telescope",
+      "scene": 2,
+      "seed": 6022,
+      "path": "renders/picture/s11_2.png",
+      "latency_s": 7.104746341705322,
+      "clip_t": 0.20907285809516907,
+      "csd": 0.5341525077819824,
+      "csd_other_refs": 0.18245038675765196,
+      "dino": 0.04135359078645706,
+      "dino_other_refs": 0.03460858035832644
+    },
+    {
+      "name": "s12_1",
+      "style": "s12",
+      "label": "lilac ink sketch",
+      "caption": "a street cat napping on warm Mediterranean roof tiles",
+      "scene": 1,
+      "seed": 6023,
+      "path": "renders/picture/s12_1.png",
+      "latency_s": 7.107666969299316,
+      "clip_t": 0.28926920890808105,
+      "csd": 0.48277243971824646,
+      "csd_other_refs": 0.2938897987206777,
+      "dino": 0.11711782962083817,
+      "dino_other_refs": 0.07211394036809603
+    },
+    {
+      "name": "s12_2",
+      "style": "s12",
+      "label": "lilac ink sketch",
+      "caption": "a rooftop cinema screen overlooking a city at twilight",
+      "scene": 2,
+      "seed": 6024,
+      "path": "renders/picture/s12_2.png",
+      "latency_s": 7.110020637512207,
+      "clip_t": 0.2325764149427414,
+      "csd": 0.3867460787296295,
+      "csd_other_refs": 0.3173522765437762,
+      "dino": 0.1372063010931015,
+      "dino_other_refs": 0.10735609456896782
+    },
+    {
+      "name": "s13_1",
+      "style": "s13",
+      "label": "saturated portrait",
+      "caption": "a Marrakech spice stall with pyramids of saffron and pomegranates",
+      "scene": 1,
+      "seed": 6025,
+      "path": "renders/picture/s13_1.png",
+      "latency_s": 7.299953460693359,
+      "clip_t": 0.2602893114089966,
+      "csd": 0.6412301063537598,
+      "csd_other_refs": 0.24755922456582388,
+      "dino": 0.05392598733305931,
+      "dino_other_refs": 0.08311095262567202
+    },
+    {
+      "name": "s13_2",
+      "style": "s13",
+      "label": "saturated portrait",
+      "caption": "an owl perched on a gothic stone gargoyle",
+      "scene": 2,
+      "seed": 6026,
+      "path": "renders/picture/s13_2.png",
+      "latency_s": 7.116637468338013,
+      "clip_t": 0.1398773491382599,
+      "csd": 0.621275007724762,
+      "csd_other_refs": 0.2581369941433271,
+      "dino": 0.11420515924692154,
+      "dino_other_refs": 0.015711016952991486
+    },
+    {
+      "name": "s14_1",
+      "style": "s14",
+      "label": "flat sport comic",
+      "caption": "a desert caravan of camels passing under wind-carved sandstone arches",
+      "scene": 1,
+      "seed": 6027,
+      "path": "renders/picture/s14_1.png",
+      "latency_s": 7.119219064712524,
+      "clip_t": 0.2504006028175354,
+      "csd": 0.5102774500846863,
+      "csd_other_refs": 0.37378928711016973,
+      "dino": 0.09236544370651245,
+      "dino_other_refs": 0.1015177808701992
+    },
+    {
+      "name": "s14_2",
+      "style": "s14",
+      "label": "flat sport comic",
+      "caption": "a Kyoto wooden bathhouse with rising steam",
+      "scene": 2,
+      "seed": 6028,
+      "path": "renders/picture/s14_2.png",
+      "latency_s": 7.112041234970093,
+      "clip_t": 0.2033403515815735,
+      "csd": 0.5307375192642212,
+      "csd_other_refs": 0.3732403854529063,
+      "dino": 0.07068207114934921,
+      "dino_other_refs": 0.039650508450965086
+    },
+    {
+      "name": "s15_1",
+      "style": "s15",
+      "label": "faceted sunset",
+      "caption": "an antique apothecary wall lined with glass bottles and wooden drawers",
+      "scene": 1,
+      "seed": 6029,
+      "path": "renders/picture/s15_1.png",
+      "latency_s": 7.121362924575806,
+      "clip_t": 0.22176897525787354,
+      "csd": 0.38368237018585205,
+      "csd_other_refs": 0.1495919579019149,
+      "dino": 0.08882134407758713,
+      "dino_other_refs": 0.05067524816840887
+    },
+    {
+      "name": "s15_2",
+      "style": "s15",
+      "label": "faceted sunset",
+      "caption": "a timber treehouse glowing with paper lanterns in a redwood forest",
+      "scene": 2,
+      "seed": 6030,
+      "path": "renders/picture/s15_2.png",
+      "latency_s": 7.108989000320435,
+      "clip_t": 0.2650076746940613,
+      "csd": 0.4532126188278198,
+      "csd_other_refs": 0.15590979978442193,
+      "dino": 0.02027236856520176,
+      "dino_other_refs": 0.05564295575022697
+    },
+    {
+      "name": "s16_1",
+      "style": "s16",
+      "label": "summer linework",
+      "caption": "an alpine cable car gliding above a sea of clouds and peaks",
+      "scene": 1,
+      "seed": 6031,
+      "path": "renders/picture/s16_1.png",
+      "latency_s": 7.119261980056763,
+      "clip_t": 0.2370394766330719,
+      "csd": 0.5567545294761658,
+      "csd_other_refs": 0.24948635809123515,
+      "dino": 0.03957819938659668,
+      "dino_other_refs": 0.05811615101993084
+    },
+    {
+      "name": "s16_2",
+      "style": "s16",
+      "label": "summer linework",
+      "caption": "a lone sailboat in a bioluminescent fjord at night",
+      "scene": 2,
+      "seed": 6032,
+      "path": "renders/picture/s16_2.png",
+      "latency_s": 7.111559629440308,
+      "clip_t": 0.1865283101797104,
+      "csd": 0.5608845949172974,
+      "csd_other_refs": 0.2587749349574248,
+      "dino": 0.05202806740999222,
+      "dino_other_refs": 0.13779907238980135
+    }
+  ],
+  "code": [
+    {
+      "name": "code80801_1",
+      "code": 80801,
+      "caption": "a beekeeper lifting a dripping honeycomb frame in an orchard",
+      "scene": 1,
+      "seed": 7001,
+      "path": "renders/code/code80801_1.png",
+      "latency_s": 7.1130523681640625,
+      "clip_t": 0.29021188616752625
+    },
+    {
+      "name": "code80801_2",
+      "code": 80801,
+      "caption": "a clockmaker repairing a brass pocket watch under a magnifying glass",
+      "scene": 2,
+      "seed": 7002,
+      "path": "renders/code/code80801_2.png",
+      "latency_s": 7.118953704833984,
+      "clip_t": 0.2344132959842682
+    },
+    {
+      "name": "code515099_1",
+      "code": 515099,
+      "caption": "wild horses galloping across a shallow Icelandic river",
+      "scene": 1,
+      "seed": 7003,
+      "path": "renders/code/code515099_1.png",
+      "latency_s": 7.110225439071655,
+      "clip_t": 0.19203150272369385
+    },
+    {
+      "name": "code515099_2",
+      "code": 515099,
+      "caption": "an old windmill above rows of red tulips under a wide sky",
+      "scene": 2,
+      "seed": 7004,
+      "path": "renders/code/code515099_2.png",
+      "latency_s": 7.123139142990112,
+      "clip_t": 0.21042616665363312
+    },
+    {
+      "name": "code902104_1",
+      "code": 902104,
+      "caption": "a flamenco dancer spinning in a tiled courtyard",
+      "scene": 1,
+      "seed": 7005,
+      "path": "renders/code/code902104_1.png",
+      "latency_s": 7.115135431289673,
+      "clip_t": 0.30156928300857544
+    },
+    {
+      "name": "code902104_2",
+      "code": 902104,
+      "caption": "a red kayak drifting through a mangrove channel",
+      "scene": 2,
+      "seed": 7006,
+      "path": "renders/code/code902104_2.png",
+      "latency_s": 7.111731290817261,
+      "clip_t": 0.2925630807876587
+    },
+    {
+      "name": "code1415926_1",
+      "code": 1415926,
+      "caption": "a stag standing in a birch forest at first light",
+      "scene": 1,
+      "seed": 7007,
+      "path": "renders/code/code1415926_1.png",
+      "latency_s": 7.117509841918945,
+      "clip_t": 0.2238989770412445
+    },
+    {
+      "name": "code1415926_2",
+      "code": 1415926,
+      "caption": "a vintage carousel turning in a quiet town square",
+      "scene": 2,
+      "seed": 7008,
+      "path": "renders/code/code1415926_2.png",
+      "latency_s": 7.140353202819824,
+      "clip_t": 0.2752019166946411
+    },
+    {
+      "name": "code333777_1",
+      "code": 333777,
+      "caption": "a cliffside monastery with prayer flags above a deep gorge",
+      "scene": 1,
+      "seed": 7009,
+      "path": "renders/code/code333777_1.png",
+      "latency_s": 7.128230094909668,
+      "clip_t": 0.20620296895503998
+    },
+    {
+      "name": "code333777_2",
+      "code": 333777,
+      "caption": "a fisherman mending nets on a wooden jetty",
+      "scene": 2,
+      "seed": 7010,
+      "path": "renders/code/code333777_2.png",
+      "latency_s": 7.119513750076294,
+      "clip_t": 0.17416107654571533
+    },
+    {
+      "name": "code884210_1",
+      "code": 884210,
+      "caption": "tea pickers with woven baskets on terraced hillside rows",
+      "scene": 1,
+      "seed": 7011,
+      "path": "renders/code/code884210_1.png",
+      "latency_s": 7.118216276168823,
+      "clip_t": 0.26241281628608704
+    },
+    {
+      "name": "code884210_2",
+      "code": 884210,
+      "caption": "ice skaters circling a frozen canal beside tall narrow houses",
+      "scene": 2,
+      "seed": 7012,
+      "path": "renders/code/code884210_2.png",
+      "latency_s": 7.126117706298828,
+      "clip_t": 0.297904372215271
+    }
+  ],
+  "reads": {
+    "s01": {
+      "block_norm": 6557.818359375
+    },
+    "s02": {
+      "block_norm": 6557.8203125
+    },
+    "s03": {
+      "block_norm": 6557.8193359375
+    },
+    "s04": {
+      "block_norm": 6557.8203125
+    },
+    "s05": {
+      "block_norm": 6557.8193359375
+    },
+    "s06": {
+      "block_norm": 6557.81884765625
+    },
+    "s07": {
+      "block_norm": 6557.8193359375
+    },
+    "s08": {
+      "block_norm": 6557.818359375
+    },
+    "s09": {
+      "block_norm": 6557.818359375
+    },
+    "s10": {
+      "block_norm": 6557.8193359375
+    },
+    "s11": {
+      "block_norm": 6557.818359375
+    },
+    "s12": {
+      "block_norm": 6557.81787109375
+    },
+    "s13": {
+      "block_norm": 6557.81982421875
+    },
+    "s14": {
+      "block_norm": 6557.81787109375
+    },
+    "s15": {
+      "block_norm": 6557.81787109375
+    },
+    "s16": {
+      "block_norm": 6557.8203125
+    },
+    "80801": {
+      "block_norm": 7274.61279296875
+    },
+    "515099": {
+      "block_norm": 6249.01708984375
+    },
+    "902104": {
+      "block_norm": 6407.51171875
+    },
+    "1415926": {
+      "block_norm": 6499.09033203125
+    },
+    "333777": {
+      "block_norm": 6183.35693359375
+    },
+    "884210": {
+      "block_norm": 5617.32275390625
+    }
+  }
+}

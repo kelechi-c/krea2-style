@@ -131,5 +131,13 @@ token blocks) or from a picture (`--sref-image`, a 64-d Fisher-debiased space re
 - `scripts/colab_krea2_sref_showcase.py`: 16 handpicked references and 6 codes at `--sw 1.5`.
 - `runs/krea2_sref*/`: configs and summaries (the fitted `.npz` spaces are not in git).
 
-Next: a block/step gating test ("sketch first, paint later") and an MLP-neuron cleanliness audit of `text_fusion` and
-`txt_in`, to see whether style and content already sit in separate neurons before trying an SAE.
+Gate test (`scripts/runpod_krea2_gate.py`, `Gate(first_step, first_block)` in `krea2_sref.py`, results in
+`runs/krea2_sref_gate/`): 7 codes x 4 prompts and 4 locked styles x 2 prompts, same seeds, `--sw 1.5`.
+Masking the style keys in blocks 0-9 keeps the style (code within-CSD .564 vs .581) and lowers cross-prompt DINO a
+little (.038 -> .031; the copying code 271828 .069 -> .045), one seed, so a weak result. Dropping style tokens in
+steps 0-1 removes most of the style (CSD .325), it does not separate style from copying.
+The 44-render showcase is in `runs/krea2_sref_showcase/` (RunPod A40, about $0.42 for both).
+
+Next: an MLP-neuron cleanliness audit of `text_fusion` and `txt_in` (`scripts/runpod_krea2_neuron_audit.py`,
+`runs/krea2_neuron_audit/config_prereg.json`), to see whether style and content already sit in separate neurons before
+trying an SAE.
