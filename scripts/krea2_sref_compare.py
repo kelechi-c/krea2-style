@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from colab_krea2_sref_v2 import grid  # noqa: E402
 
-SREF, V4 = ROOT / "runs/krea2_sref", ROOT / "runs/krea2_v4_on_turbo"
+SREF, V4, TRY = ROOT / "runs/krea2_sref", ROOT / "runs/krea2_v4_on_turbo", ROOT / "runs/krea2_sref_try"
 OUT = ROOT / "runs/krea2_sref_compare"
 PROBE = {"s10_illuminated_vellum_miniature", "s04_h3_sunlit_storybook_gouache", "s17_swiss_international_poster",
          "s25_sumi_e_zen_ink_wash"}
@@ -52,6 +52,11 @@ def table() -> tuple[list[Row], dict[str, dict[str, Row]]]:
         out["v2"][s] = dict(v2["per_style"][s], path=SREF / new[f"a_chameleon_v2/{n}"]["path"])
         o = ostris[s]
         out["ostris"][s] = dict(csd=o["csd"], dino=o["dino_leakage"], clip_t=o["clip_t"], path=V4 / f"renders/ostris/{s}.png")
+    scores = TRY / "locked_sw1/scores.json"
+    if scores.is_file():  # fisher variant (k1 refit) + a same-pod baseline control, from runpod_krea2_sref_try.py
+        for r in read(scores)["records"]:
+            arm = "fisher" if r["space"] == "fisher" else "v2_control"
+            out.setdefault(arm, {})[r["style"]] = dict(csd=r["csd"], dino=r["dino"], clip_t=r["clip_t"], path=TRY / r["path"])
     for rows in out.values():
         for r in rows.values():
             if not Path(r["path"]).is_file():
@@ -69,11 +74,14 @@ def main() -> None:
     cases, out = table()
     styles = [c["style"] for c in cases]
     rest = [s for s in styles if s not in PROBE]
-    names = dict(none="no style (turbo)", lyra="lyra", ostris="ostris", v1="sref v1", v2="sref v2 (baseline)")
+    names = dict(none="no style (turbo)", lyra="lyra", ostris="ostris", v1="sref v1", v2="sref v2 (baseline)",
+                 v2_control="v2 same-pod rerun", fisher="k1 fisher variant")
+    names = {m: n for m, n in names.items() if m in out}
     summary = {m: dict(all12=means(out[m], styles), non_probe8=means(out[m], rest)) for m in out}
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "summary.json").write_text(json.dumps(dict(
         methods=names, scores=summary, probe_styles=sorted(PROBE),
+        fisher_note="k1 fisher variant at sw 1.0 on the stored files (= bench a v2 strength), rendered on a runpod a40; v2_control is the baseline re-rendered there",
         latency_s_a100=dict(lyra=3.07, ostris=6.67, v1=3.48, v2=3.42, none=2.98),
         note="csd up = style match, dino down = copying, clip-t up = prompt match; ostris scored in runs/krea2_v4_on_turbo",
     ), indent=2) + "\n")
@@ -82,7 +90,7 @@ def main() -> None:
         a = summary[m]["all12"]
         return f"{a['csd']:.3f} / {a['dino']:.3f} / {a['clip_t']:.3f}"
 
-    order = ("none", "lyra", "ostris", "v1", "v2")
+    order = tuple(m for m in ("none", "lyra", "ostris", "v1", "v2", "fisher") if m in out)
     columns = [("Reference", "csd / dino / clip-t")] + [(names[m], head(m)) for m in order]
     rows = []
     for c in cases:
@@ -98,7 +106,8 @@ def main() -> None:
          "Same reference, prompt and seed in every row (768 px, 8 steps). Scores under each image: csd (style match, "
          "higher better) / dino (copying from the reference, lower better) / clip-t (prompt match). Column heads give "
          f"the means over 12. Mean csd on the 8 non-probe styles: lyra {np8['lyra']:.3f}, ostris {np8['ostris']:.3f}, "
-         f"v1 {np8['v1']:.3f}, v2 {np8['v2']:.3f}. Ostris is about 2x slower per image (6.7 s vs 3.4 s on an A100).",
+         f"v1 {np8['v1']:.3f}, v2 {np8['v2']:.3f}"
+         + (f", fisher {np8['fisher']:.3f}" if "fisher" in np8 else "") + ". Ostris is about 2x slower per image (6.7 s vs 3.4 s on an A100).",
          columns, rows, cell=300, label=250)
     chart(summary, names)
 

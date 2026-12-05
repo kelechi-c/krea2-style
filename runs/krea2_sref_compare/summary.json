@@ -4,7 +4,9 @@
     "lyra": "lyra",
     "ostris": "ostris",
     "v1": "sref v1",
-    "v2": "sref v2 (baseline)"
+    "v2": "sref v2 (baseline)",
+    "v2_control": "v2 same-pod rerun",
+    "fisher": "k1 fisher variant"
   },
   "scores": {
     "none": {
@@ -76,6 +78,34 @@
         "clip_t": 0.2766071632504463,
         "n": 8
       }
+    },
+    "v2_control": {
+      "all12": {
+        "csd": 0.3739602404336135,
+        "dino": 0.05437762488145381,
+        "clip_t": 0.26044028624892235,
+        "n": 12
+      },
+      "non_probe8": {
+        "csd": 0.35660881362855434,
+        "dino": 0.0591254229657352,
+        "clip_t": 0.2613484598696232,
+        "n": 8
+      }
+    },
+    "fisher": {
+      "all12": {
+        "csd": 0.3689034190028906,
+        "dino": 0.06289709747458498,
+        "clip_t": 0.27273520082235336,
+        "n": 12
+      },
+      "non_probe8": {
+        "csd": 0.33618561644107103,
+        "dino": 0.05587202846072614,
+        "clip_t": 0.28660408593714237,
+        "n": 8
+      }
     }
   },
   "probe_styles": [
@@ -84,6 +114,7 @@
     "s17_swiss_international_poster",
     "s25_sumi_e_zen_ink_wash"
   ],
+  "fisher_note": "k1 fisher variant at sw 1.0 on the stored files (= bench a v2 strength), rendered on a runpod a40; v2_control is the baseline re-rendered there",
   "latency_s_a100": {
     "lyra": 3.07,
     "ostris": 6.67,
