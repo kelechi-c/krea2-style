@@ -12,7 +12,8 @@ import urllib.error
 
 from runpod_idle_guard import _graphql, call_pod_action
 
-STAGE_CAP = 1.20  # stage 2 hard cap in USD, per ledger directory
+STAGE_CAP = float(os.environ.get("RUNPOD_STAGE_CAP", "1.20"))  # hard cap in USD per ledger directory (override only on explicit approval)
+MAX_RATE = float(os.environ.get("RUNPOD_MAX_RATE", "0.70"))  # usd per hour
 
 
 def account(key: str) -> dict:
@@ -45,7 +46,7 @@ def credential() -> str:
 
 def budget_deadline(start: float, budget: float, rate: float) -> int:
     """Reserve five minutes for teardown and billing uncertainty."""
-    return int(start + min(budget / rate * 3600 - 300, 4 * 3600))
+    return int(start + min(budget / rate * 3600 - 300, float(os.environ.get("RUNPOD_MAX_HOURS", "4")) * 3600))
 
 
 def spend(path: Path) -> float:
@@ -85,6 +86,13 @@ def provision(key: str, state: Path, ledger: Path, image: str, disk: int, ssh_ke
     catalog = query(key, "{ gpuTypes { id communityPrice securePrice } }")["gpuTypes"]
     prices = {row["id"]: row for row in catalog}
     attempt = (
+        ("NVIDIA A40", "COMMUNITY"),
+        ("NVIDIA L40S", "COMMUNITY"),
+        ("NVIDIA L40S", "SECURE"),
+        ("NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition", "SECURE"),
+        ("NVIDIA L40", "COMMUNITY"),
+        ("NVIDIA RTX 6000 Ada Generation", "COMMUNITY"),
+        ("NVIDIA RTX PRO 5000 Blackwell", "COMMUNITY"),
         ("NVIDIA RTX A5000", "COMMUNITY"),
         ("NVIDIA GeForce RTX 3090", "COMMUNITY"),
         ("NVIDIA RTX A6000", "COMMUNITY"),
@@ -97,9 +105,11 @@ def provision(key: str, state: Path, ledger: Path, image: str, disk: int, ssh_ke
         if location and cloud != "SECURE":
             continue
         rate = prices.get(gpu, {}).get(f"{cloud.lower()}Price")
+        if os.getenv("RUNPOD_CLOUD") and os.environ["RUNPOD_CLOUD"] != cloud:
+            continue
         if os.getenv("RUNPOD_GPU") and os.environ["RUNPOD_GPU"] != gpu:
             continue
-        if not rate or rate > 0.70 or budget_deadline(time.time(), budget, rate + 0.03) - time.time() < 600:
+        if not rate or rate > MAX_RATE or budget_deadline(time.time(), budget, rate + 0.03) - time.time() < 600:
             continue
         start = time.time()
         name = f"chameleon-v2-{time.time_ns()}"

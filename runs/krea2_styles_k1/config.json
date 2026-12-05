@@ -1,0 +1,29 @@
+{
+ "platform": "runpod",
+ "gpu": "NVIDIA A40",
+ "model": "krea/Krea-2-Turbo",
+ "revision": "98e0fe118d17c9e3547fbb2e25acdbae2cadf7c7",
+ "engine": "kreaflash",
+ "kreaflash_options": {
+  "dit_mode": "default",
+  "text_mode": "default",
+  "vae_mode": "default",
+  "precision": "bf16",
+  "dynamic_text": true
+ },
+ "dtype": "bfloat16",
+ "size": 512,
+ "steps": 8,
+ "guidance_scale": 0.0,
+ "negative_prompt": "",
+ "template": "{subject_prompt}, rendered in {style_prompt}.",
+ "seed0": 710000,
+ "shards": 1,
+ "matrix_sha256": "e0f653b365d5b78e6a458c9d3a6344b6a0cf30e9bfd17a256ab0928f3dfcd182",
+ "script_sha256": "793770a151e425b93bd34ee56f988007cd00fa519861a33327f98c962728bd8b",
+ "packages": {
+  "torch": "2.9.1+cu128",
+  "diffusers": "0.43.0",
+  "transformers": "5.24.1"
+ }
+}

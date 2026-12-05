@@ -51,6 +51,8 @@ IMAGE_ARMS: dict[str, tuple[str, float, int]] = {  # arm: (source of the picture
 if os.environ.get("IDEAS_I2B"):
     IMAGE_ARMS["I2b"] = ("plain", float(os.environ["IDEAS_I2B"]), 10)
 CODE_ARMS: dict[str, tuple[str, int]] = {"C0": ("c0", 0), "C1": ("c1", 0), "C2": ("c2", 0), "C3": ("c2", 10), "C4": ("c0", 10)}
+SPACES: dict[str, tuple[Path, str]] = {"c0": (SPACE_C0, "default"), "c1": (SPACE_C1, "default"), "c2": (FISHER, "default")}
+VARIANTS: dict[str, tuple[Path, str]] = {"c0": (SPACE_C0, "variant")}  # image arms may name one as a 4th field
 Row = dict[str, Any]
 LABEL = {"I0": "baseline", "I1": "late blocks only", "I2": "late blocks, stronger", "I2b": "late blocks, strongest", "I3": "jigsaw ref",
          "I4": "jigsaw + late blocks", "I5": "tokens shuffled", "C0": "old space (219 styles)", "C1": "refit (1119 styles)",
@@ -206,19 +208,18 @@ def render() -> None:
     spec = json.loads((IN / "cases.json").read_text())
     picture, _ = sh.cases()
     codes, prompts = code_cases()
-    variant = ks.load_space(SPACE_C0, "variant")
-    spaces = {"c0": ks.load_space(SPACE_C0, "default"), "c1": ks.load_space(SPACE_C1, "default"),
-              "c2": ks.load_space(FISHER, "default")}
+    variants = {k: ks.load_space(*v) for k, v in VARIANTS.items()}
+    spaces = {k: ks.load_space(*SPACES[k]) for k in dict.fromkeys(v[0] for v in CODE_ARMS.values())}
     refs = {r["style"]: Image.open(IN / "refs" / f"{r['style']}.png").convert("RGB") for r in spec["refs"]}
     perm = np.random.default_rng(0).permutation(16)
     gpu = torch.cuda.get_device_properties(0)
     sh.write(OUT / "config.json", dict(
         platform="runpod", gpu=gpu.name, model_revision=sh.TURBO_REV, ostris_revision=sh.OSTRIS_REV, processor_revision=sh.PROCESSOR_REV,
         resolution=SIZE, steps=STEPS, guidance_scale=0.0, sw=SW, seed_rule="showcase seeds; code prompts share seeds across codes",
-        image_arms={k: dict(tokens=v[0], sw_multiplier=v[1], first_block=v[2]) for k, v in IMAGE_ARMS.items()},
+        image_arms={k: dict(tokens=v[0], sw_multiplier=v[1], first_block=v[2], space=(v[3:] or ("c0",))[0]) for k, v in IMAGE_ARMS.items()},
         code_arms={k: dict(space=v[0], first_block=v[1]) for k, v in CODE_ARMS.items()}, codes=codes, prompts=prompts,
         jigsaw=dict(grid=4, order=perm.tolist()), permute_seed=0, fisher_dir=str(FISHER),
-        strengths={k: s.strength for k, s in spaces.items()} | dict(variant=variant.strength),
+        strengths={k: s.strength for k, s in spaces.items()} | {f"variant_{k}": v.strength for k, v in variants.items()},
         script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(), module_sha256=sha256(Path(ks.__file__).read_bytes()).hexdigest(),
         packages={n: version(n) for n in ("torch", "diffusers", "transformers", "peft", "numpy")}, refs=spec["refs"]))
 
@@ -242,11 +243,12 @@ def render() -> None:
     records: list[Row] = json.loads(path.read_text()) if path.exists() else []
     done = {(r["arm"], r["name"]) for r in records}
     cells: list[Row] = []
-    for arm, (src, mult, block) in IMAGE_ARMS.items():
+    for arm, (src, mult, block, *rest) in IMAGE_ARMS.items():
+        v = variants[rest[0] if rest else "c0"]
         for c in picture:
-            z = ks.picture_coords(variant, tokens[c["style"]][src])
+            z = ks.picture_coords(v, tokens[c["style"]][src])
             cells.append(dict(kind="image", arm=arm, gate=block, style=c["style"], caption=c["caption"], seed=c["seed"], name=c["name"],
-                              text=c["name"], block=ks.block_from_coords(variant, z, SW * mult, variant.loosen), sw=SW * mult))
+                              text=c["name"], block=ks.block_from_coords(v, z, SW * mult, v.loosen), sw=SW * mult))
     for arm, (space, block) in CODE_ARMS.items():
         for code in codes:
             for p in prompts:
