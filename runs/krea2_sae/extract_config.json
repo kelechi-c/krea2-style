@@ -1,0 +1,19 @@
+{
+  "platform": "runpod",
+  "gpu": "NVIDIA A40",
+  "pictures": 30143,
+  "wall_s": 639.6608922481537,
+  "model_revision": "98e0fe118d17c9e3547fbb2e25acdbae2cadf7c7",
+  "ostris_revision": "269e1e4266b89bbabdc64a4f8cebfa0b7254078a",
+  "processor_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "dataset": "tensorkelechi/krea2-style-refs",
+  "dataset_revision": "989934cee637f39dfd7be5107a691be408327a71",
+  "megastyle": "tencent/MegaStyle-1.4M shards (12, 13, 14) first 8000 rows each",
+  "wikiart": "huggan/wikiart first 72 rows of each of 72 shards",
+  "script_sha256": "6c749e30b0c816825f1a1a1f5df065810e010e40b58f468bb6dbea54b9659701",
+  "packages": {
+    "torch": "2.9.1+cu128",
+    "transformers": "5.24.1",
+    "numpy": "2.5.5"
+  }
+}

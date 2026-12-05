@@ -1,0 +1,5 @@
+{"pod": "runpod a40 secure $0.59/h, ledger runs/krea2_sae/runpod5 (budget 1.2, spend 0.9327 + 0.0155 for a failed first up)",
+ "sae": {"m": 8192, "k": 64, "proj_dim": 1024, "whiten_power": 0.25, "lr": 5e-4, "k_aux": 256, "epochs": 10, "steps": 6711, "no_resampling": true},
+ "hf_repo": "tensorkelechi/chameleon-krea2-cache", "hf_dirs": {"sae": "sae/ (00b08d1d, analysis 176ca153, atlas 363744e3)", "sae_m8192": "backup copy", "steer": "steer/ (65ee752d9468)"},
+ "steer": {"env": "STEER_REP0=1 STEER_CODE_PROMPTS=2", "cells": 50, "image_cells": 36, "code_cells": 14},
+ "skipped": "16k variant (budget); codes with prompts 3-4; second seeds"}
