@@ -1,0 +1,468 @@
+{
+  "platform": "runpod",
+  "gpu": "NVIDIA A40",
+  "model_revision": "98e0fe118d17c9e3547fbb2e25acdbae2cadf7c7",
+  "ostris_revision": "269e1e4266b89bbabdc64a4f8cebfa0b7254078a",
+  "processor_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "resolution": 768,
+  "steps": 8,
+  "guidance_scale": 0.0,
+  "sw": 1.5,
+  "seed_rule": "showcase seeds; code prompts share seeds across codes",
+  "image_arms": {
+    "I0": {
+      "tokens": "plain",
+      "sw_multiplier": 1.0,
+      "first_block": 0
+    },
+    "I1": {
+      "tokens": "plain",
+      "sw_multiplier": 1.0,
+      "first_block": 10
+    },
+    "I2": {
+      "tokens": "plain",
+      "sw_multiplier": 1.75,
+      "first_block": 10
+    },
+    "I3": {
+      "tokens": "jigsaw",
+      "sw_multiplier": 1.0,
+      "first_block": 0
+    },
+    "I4": {
+      "tokens": "jigsaw",
+      "sw_multiplier": 1.0,
+      "first_block": 10
+    },
+    "I5": {
+      "tokens": "permute",
+      "sw_multiplier": 1.0,
+      "first_block": 0
+    }
+  },
+  "code_arms": {
+    "C0": {
+      "space": "c0",
+      "first_block": 0
+    },
+    "C1": {
+      "space": "c1",
+      "first_block": 0
+    },
+    "C2": {
+      "space": "c2",
+      "first_block": 0
+    },
+    "C3": {
+      "space": "c2",
+      "first_block": 10
+    },
+    "C4": {
+      "space": "c0",
+      "first_block": 10
+    }
+  },
+  "codes": [
+    80801,
+    515099,
+    902104,
+    1415926,
+    333777,
+    884210,
+    271828
+  ],
+  "prompts": [
+    {
+      "prompt": "p1",
+      "caption": "a beekeeper lifting a dripping honeycomb frame in an orchard",
+      "seed": 7001
+    },
+    {
+      "prompt": "p2",
+      "caption": "wild horses galloping across a shallow Icelandic river",
+      "seed": 7003
+    },
+    {
+      "prompt": "p3",
+      "caption": "a flamenco dancer spinning in a tiled courtyard",
+      "seed": 7005
+    },
+    {
+      "prompt": "p4",
+      "caption": "a stag standing in a birch forest at first light",
+      "seed": 7007
+    },
+    {
+      "prompt": "p5",
+      "caption": "a cliffside monastery with prayer flags above a deep gorge",
+      "seed": 7009
+    },
+    {
+      "prompt": "p6",
+      "caption": "tea pickers with woven baskets on terraced hillside rows",
+      "seed": 7011
+    }
+  ],
+  "jigsaw": {
+    "grid": 4,
+    "order": [
+      2,
+      11,
+      3,
+      10,
+      0,
+      4,
+      7,
+      5,
+      14,
+      12,
+      6,
+      9,
+      13,
+      8,
+      1,
+      15
+    ]
+  },
+  "permute_seed": 0,
+  "fisher_dir": "/content/out/ideas/space_fisher",
+  "strengths": {
+    "c0": 7.318414601838529,
+    "c1": 8.482621600726628,
+    "c2": 12.021886961013601,
+    "variant": 7.5465
+  },
+  "script_sha256": "c3d274e9c55c3c6760fe832b70bbe2eba77dbf9656620c40b63f8e732eedeeff",
+  "module_sha256": "367eec2f7d4ed90508ca8efabefb00ec181bfe9f007c8111e138b9819ba91d8e",
+  "packages": {
+    "torch": "2.9.1+cu128",
+    "diffusers": "0.43.0",
+    "transformers": "5.24.1",
+    "peft": "0.22.0",
+    "numpy": "2.5.5"
+  },
+  "refs": [
+    {
+      "style": "s01",
+      "label": "red night cel",
+      "source": "/home/tensor/Shared/Downloads/stylerefs/handpicked/03_anime_90s_cel.png",
+      "source_size": [
+        1024,
+        1024
+      ],
+      "crop_box": null,
+      "size": [
+        1024,
+        1024
+      ],
+      "note": "single artwork, full image",
+      "source_sha256": "c11ab36914a39fe03629187df7f27c2862e0629b777a8145d2631d9621b42b5f"
+    },
+    {
+      "style": "s02",
+      "label": "abstract impasto",
+      "source": "/home/tensor/Shared/Downloads/stylerefs/handpicked/dencsi_d_the_face_of_a_beautifull_woman._abstract_colorfull_det_c0884a3e-9057-4d2d-974c-203a22cc4410.webp",
+      "source_size": [
+        386,
+        512
+      ],
+      "crop_box": [
+        195,
+        258,
+        384,
+        510
+      ],
+      "size": [
+        189,
+        252
+      ],
+      "note": "2x2 grid, bottom right quadrant",
+      "source_sha256": "c098f07e37c7ef4d62cf314458eea28f51a0fe1dcdd087655b2b35ec488da6a9"
+    },
+    {
+      "style": "s03",
+      "label": "chalk gouache",
+      "source": "/home/tensor/Shared/Downloads/stylerefs/handpicked/screenshot-2026-12-04_01-30-22-helium.png",
+      "source_size": [
+        950,
+        708
+      ],
+      "crop_box": [
+        248,
+        23,
+        458,
+        345
+      ],
+      "size": [
+        210,
+        322
+      ],
+      "note": "4x2 grid, row 1 tile 2",
+      "source_sha256": "0b82135f7fb206ea152ae33d27aa78d5d740c9df5cc2016b62d40eaefc7c68b0"
+    },
+    {
+      "style": "s04",
+      "label": "retro cel scenery",
+      "source": "/home/tensor/Shared/Downloads/stylerefs/handpicked/screenshot-2026-12-04_01-30-42-helium.png",
+      "source_size": [
+        936,
+        718
+      ],
+      "crop_box": [
+        245,
+        31,
+        455,
+        353
+      ],
+      "size": [
+        210,
+        322
+      ],
+      "note": "4x2 grid, row 1 tile 2",
+      "source_sha256": "3b7fd7b11393a28d4a27063e36d0b4f8a80fb6fc646578c6dccc6b5c563e5069"
+    },
+    {
+      "style": "s05",
+      "label": "surreal pastel blue",
+      "source": "/home/tensor/Shared/Downloads/stylerefs/handpicked/screenshot-2026-12-04_01-30-49-helium.png",
+      "source_size": [
+        958,
+        714
+      ],
+      "crop_box": [
+        253,
+        23,
+        463,
+        345
+      ],
+      "size": [
+        210,
+        322
+      ],
+      "note": "4x2 grid, row 1 tile 2",
+      "source_sha256": "fbab8eaa4b3c864d1d7e84805f8a87aa886090c7eff1068f10d14d640d96d213"
+    },
+    {
+      "style": "s06",
+      "label": "blue noir photo",
+      "source": "/home/tensor/Shared/Downloads/stylerefs/handpicked/screenshot-2026-12-04_01-31-20-helium.png",
+      "source_size": [
+        915,
+        696
+      ],
+      "crop_box": [
+        462,
+        14,
+        671,
+        336
+      ],
+      "size": [
+        209,
+        322
+      ],
+      "note": "4x2 grid, row 1 tile 3",
+      "source_sha256": "d7f2c7aff8c2e445d3f24ab184be9adeb8aec666991f3d6e66746d32838c0815"
+    },
+    {
+      "style": "s07",
+      "label": "soft pastel",
+      "source": "/home/tensor/Shared/Downloads/stylerefs/handpicked/screenshot-2026-12-04_01-31-29-helium.png",
+      "source_size": [
+        928,
+        697
+      ],
+      "crop_box": [
+        244,
+        18,
+        454,
+        340
+      ],
+      "size": [
+        210,
+        322
+      ],
+      "note": "4x2 grid, row 1 tile 2",
+      "source_sha256": "cc9514c9d34f14edc1e3bc07ec500f5fb7274980080f5155415dcaa9e181885c"
+    },
+    {
+      "style": "s08",
+      "label": "red black ink",
+      "source": "/home/tensor/Shared/Downloads/stylerefs/handpicked/screenshot-2026-12-04_01-33-25-helium.png",
+      "source_size": [
+        913,
+        688
+      ],
+      "crop_box": [
+        239,
+        18,
+        449,
+        340
+      ],
+      "size": [
+        210,
+        322
+      ],
+      "note": "4x2 grid, row 1 tile 2",
+      "source_sha256": "416a459f3df5f2f9e7ccafd31e3793c7b3622f065aa9eb2bd4f8c3103ec0966c"
+    },
+    {
+      "style": "s09",
+      "label": "geometric poster",
+      "source": "/home/tensor/Shared/Downloads/stylerefs/handpicked/screenshot-2026-12-04_01-33-33-helium.png",
+      "source_size": [
+        920,
+        684
+      ],
+      "crop_box": [
+        238,
+        14,
+        448,
+        336
+      ],
+      "size": [
+        210,
+        322
+      ],
+      "note": "4x2 grid, row 1 tile 2",
+      "source_sha256": "0522328f75407c7ed6f90a9c409e865e13a7d1345836d29cce8912e7478045a5"
+    },
+    {
+      "style": "s10",
+      "label": "crimson toile",
+      "source": "/home/tensor/Shared/Downloads/stylerefs/handpicked/screenshot-2026-12-04_01-34-50-helium.png",
+      "source_size": [
+        902,
+        678
+      ],
+      "crop_box": [
+        462,
+        20,
+        672,
+        340
+      ],
+      "size": [
+        210,
+        320
+      ],
+      "note": "4x2 grid, row 1 tile 3",
+      "source_sha256": "9b29c67fb064985edc8929cf353a929fbe3ed42a6f9dccef38af5d03ba8ce601"
+    },
+    {
+      "style": "s11",
+      "label": "red teal blur",
+      "source": "/home/tensor/Shared/Downloads/stylerefs/handpicked/screenshot-2026-12-04_01-55-49-helium.png",
+      "source_size": [
+        902,
+        678
+      ],
+      "crop_box": [
+        236,
+        13,
+        446,
+        335
+      ],
+      "size": [
+        210,
+        322
+      ],
+      "note": "4x2 grid, row 1 tile 2",
+      "source_sha256": "d170a00652fc25f74d5e9f54dedb745908d8315b7597c98a2fc946cc20034870"
+    },
+    {
+      "style": "s12",
+      "label": "lilac ink sketch",
+      "source": "/home/tensor/Shared/Downloads/stylerefs/handpicked/screenshot-2026-12-04_17-59-22-helium.png",
+      "source_size": [
+        715,
+        655
+      ],
+      "crop_box": [
+        0,
+        0,
+        418,
+        655
+      ],
+      "size": [
+        418,
+        655
+      ],
+      "note": "two panels, left illustration only",
+      "source_sha256": "b07b71036cecb61c6c17b000ee3a71b69cb84b16a151ab4fa22224248c8fb138"
+    },
+    {
+      "style": "s13",
+      "label": "saturated portrait",
+      "source": "/home/tensor/Shared/Downloads/stylerefs/handpicked/screenshot-2026-12-04_17-59-36-helium.png",
+      "source_size": [
+        452,
+        655
+      ],
+      "crop_box": [
+        0,
+        0,
+        442,
+        653
+      ],
+      "size": [
+        442,
+        653
+      ],
+      "note": "single artwork, right edge sliver trimmed",
+      "source_sha256": "f51f414ffdc8afbd0ac561ee071df7edaf1218aa335c0dbd33055a903d83477e"
+    },
+    {
+      "style": "s14",
+      "label": "flat sport comic",
+      "source": "/home/tensor/Shared/Downloads/stylerefs/handpicked/screenshot-2026-12-04_18-01-52-helium.png",
+      "source_size": [
+        962,
+        550
+      ],
+      "crop_box": [
+        7,
+        7,
+        955,
+        541
+      ],
+      "size": [
+        948,
+        534
+      ],
+      "note": "single artwork, black frame trimmed",
+      "source_sha256": "b37d2487ceef2124b3f8428ee096dd0aa3c4c1998a6493165646ed6b9777d7ae"
+    },
+    {
+      "style": "s15",
+      "label": "faceted sunset",
+      "source": "/home/tensor/Shared/Downloads/stylerefs/handpicked/summer-sunset-walk.png",
+      "source_size": [
+        624,
+        352
+      ],
+      "crop_box": null,
+      "size": [
+        624,
+        352
+      ],
+      "note": "single artwork, full image",
+      "source_sha256": "d5698b99fbd019c11d0e2f2eda3e442503681275cfe6ebf7d925e25cc2dadb88"
+    },
+    {
+      "style": "s16",
+      "label": "summer linework",
+      "source": "/home/tensor/Shared/Downloads/stylerefs/handpicked/tensorian_summer_light_ascii_style_--chaos_15_--ar_169_--prof_b092d47f-2e87-4db9-bc99-91dcdd32dfba_7.png",
+      "source_size": [
+        624,
+        352
+      ],
+      "crop_box": null,
+      "size": [
+        624,
+        352
+      ],
+      "note": "single artwork, full image",
+      "source_sha256": "320b4e58b4e015d2fc2c38aa1fe10b0c30c248ae5fd60be23d209d2c0b7a2081"
+    }
+  ]
+}

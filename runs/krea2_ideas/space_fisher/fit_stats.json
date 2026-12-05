@@ -1,0 +1,44 @@
+{
+  "fit_images": 4349,
+  "fit_styles": 1119,
+  "held_images": 468,
+  "held_styles": 118,
+  "cap_images_per_style": 4,
+  "fisher": {
+    "r": 300,
+    "reg": 0.03,
+    "top_values": [
+      16.278061184724116,
+      8.090884211751606,
+      3.6436208029281634,
+      3.050799206761561,
+      2.9388114721305505,
+      2.2124936112071008,
+      2.08227742846977,
+      1.9298426330125682
+    ]
+  },
+  "c0_median_norm_at_sw1": 4536.0,
+  "c2_strength": 12.021886961013601,
+  "c2_style_size": 393.8128931323243,
+  "median_norm_check": 4536.0,
+  "held_between_within_c2": {
+    "within": 60.82451581215779,
+    "between": 58.56735301383623,
+    "within_over_between": 1.0385396075145878,
+    "between_over_within": 0.9628905751540666
+  },
+  "held_between_within_c1_same_held_set": {
+    "within": 204237.5833602859,
+    "between": 142478.38868545005,
+    "within_over_between": 1.4334635957399955,
+    "between_over_within": 0.6976110191928321
+  },
+  "held_between_within_c0_same_held_set": {
+    "within": 116482.04239539085,
+    "between": 90015.12885031667,
+    "within_over_between": 1.2940273916519651,
+    "between_over_within": 0.7727811686608831
+  },
+  "note": "c2 coordinates are the fisher codes (encode @ tokens - bias); c0 / c1 are the pca coordinates; held images <= 4 per style"
+}

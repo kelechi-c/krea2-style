@@ -155,3 +155,8 @@ resampling) on the `txt_in` image tokens of 30k pictures reaches image-token FVU
 style tokens (content latents or neurons zeroed, style latents x1.5, random controls of the same size, error term kept) does not
 separate style from copying: every arm moves CSD and DINO along the same line, and random ablations behave like the content
 ablations. One seed, 36 image cells and 14 code cells per arm; chart in `runs/krea2_steer/tradeoff.png`.
+
+Ideas for cutting copying (`scripts/runpod_krea2_ideas.py`, `runs/krea2_ideas/`): on the showcase setup (one seed) style tokens
+reaching only DiT blocks 10-27 keep the style but raise DINO (.087 to .119); a jigsaw reference or shuffled image tokens lower
+CSD and leave DINO unchanged; a Fisher code space fit on 1119 styles lowers the copying code's DINO (.143 to .090) but makes
+all codes look alike, and the plain PCA refit barely stylises. Nothing lowers DINO at equal CSD.
