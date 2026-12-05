@@ -147,3 +147,11 @@ rule calls most units content-clean. Against random unit directions the SwiGLU /
 the `txt_in` output is not, so the neuron basis is mildly privileged. Mean-ablating the 500 most content-clean `lw0`
 units is indistinguishable from ablating random units (CSD .278 vs .281). Qwen3-VL picture reads use a linear patch embed
 (`fast_patch_embed`) instead of the bf16 Conv3d fallback: 0.38 to about 26-45 img/s on an A40.
+
+Sparse autoencoder and steering (`src/chameleon/sae.py`, `scripts/runpod_krea2_sae.py`, `scripts/runpod_krea2_steer.py`, results in
+`runs/krea2_sae/` and `runs/krea2_steer/`): a top-k SAE (8192 latents, k 64, top-1024 PCA with mild whitening, residual aux-k, no
+resampling) on the `txt_in` image tokens of 30k pictures reaches image-token FVU .07 with .2% dead latents (an unwhitened
+16k version had 59% dead). Of 8192 latents, 78 are style-clean and 2490 content-clean by the audit rule. Steering the
+style tokens (content latents or neurons zeroed, style latents x1.5, random controls of the same size, error term kept) does not
+separate style from copying: every arm moves CSD and DINO along the same line, and random ablations behave like the content
+ablations. One seed, 36 image cells and 14 code cells per arm; chart in `runs/krea2_steer/tradeoff.png`.

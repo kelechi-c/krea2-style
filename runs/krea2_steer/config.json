@@ -1,0 +1,53 @@
+{
+  "platform": "runpod",
+  "gpu": "NVIDIA A40",
+  "model_revision": "98e0fe118d17c9e3547fbb2e25acdbae2cadf7c7",
+  "ostris_revision": "269e1e4266b89bbabdc64a4f8cebfa0b7254078a",
+  "processor_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "sw_code": 1.5,
+  "factor": 1.5,
+  "cap": 500,
+  "arms": [
+    "none",
+    "n_content",
+    "n_style",
+    "n_both",
+    "n_rand_content",
+    "n_rand_style",
+    "n_rand_both",
+    "s_content",
+    "s_style",
+    "s_both",
+    "s_rand_content",
+    "s_rand_style",
+    "s_rand_both"
+  ],
+  "cells": 50,
+  "selection_sizes": {
+    "n": {
+      "style": 481,
+      "content": 500,
+      "rand_style": 481,
+      "rand_content": 500
+    },
+    "s": {
+      "style": 78,
+      "content": 500,
+      "rand_style": 78,
+      "rand_content": 500
+    },
+    "fallback": {
+      "neurons": false,
+      "latents": false
+    }
+  },
+  "script_sha256": "1fc15ae26e3a786b18ee01a4624d26136596b0040dc99e6ba54e792c1527a520",
+  "sae": "/content/out/sae/sae.pt",
+  "packages": {
+    "torch": "2.9.1+cu128",
+    "diffusers": "0.43.0",
+    "transformers": "5.24.1",
+    "numpy": "2.5.5"
+  },
+  "expectation": "gating blocks, step gating and neuron ablation showed no free lunch before; a null is plausible"
+}
