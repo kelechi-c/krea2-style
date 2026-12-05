@@ -37,8 +37,9 @@ PICTURE_SIZE = (256, 384)  # width, height
 PICTURE = ("<|im_start|>system\nDescribe the image by detailing the color, shape, size, texture, quantity, text, "
            "spatial relationships of the objects and background:<|im_end|>\n<|im_start|>user\nPicture 1: "
            "<|vision_start|><|image_pad|><|vision_end|><|im_end|>\n<|im_start|>assistant\n")
-SPACE_FILE, IMAGE_FILE = "chameleon_sref_space.npz", "chameleon_sref_image.npz"
-DEFAULT_FILE = "chameleon_sref_default.npz"
+SPACE_FILE, IMAGE_FILE = "krea2_sref_space.npz", "krea2_sref_image.npz"
+DEFAULT_FILE = "krea2_sref_default.npz"
+LEGACY_PREFIX = "chameleon_sref_"  # spaces written before 2026-12-05 are still read
 SPACE_FILES = {"default": DEFAULT_FILE, "variant": SPACE_FILE}
 CODE_NORM = 3240.0  # median injected frobenius norm of a code at sw 1 before any probe multiplier (lyra: 6 * 540)
 LAYERS = (2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35)
@@ -203,18 +204,25 @@ def save_space(space: SrefSpace, folder: Path, name: str = "variant") -> None:
                  gram=space.gram, style_size=space.style_size)
 
 
+def space_path(folder: Path, file: str) -> Path:
+    """Path of a space file, falling back to its legacy chameleon_sref_* name."""
+    path = folder / file
+    legacy = folder / file.replace("krea2_sref_", LEGACY_PREFIX, 1)
+    return legacy if not path.exists() and legacy.exists() else path
+
+
 def load_space(folder: Path, name: str = "variant") -> SrefSpace:
     """Read a space written by save_space. a folder without the default file falls back to the variant space."""
-    if name == "default" and not (folder / DEFAULT_FILE).exists():
+    if name == "default" and not space_path(folder, DEFAULT_FILE).exists():
         print(f"no {DEFAULT_FILE} in {folder}; using the variant space for codes", flush=True)
         name = "variant"
-    s = np.load(folder / SPACE_FILES[name], allow_pickle=False)
+    s = np.load(space_path(folder, SPACE_FILES[name]), allow_pickle=False)
     space = SrefSpace(s["basis"].astype(np.float32).reshape(COORDS, -1), s["sd"].astype(np.float32),
                       s["gram"].astype(np.float64), float(s["style_size"]), s["mean"].astype(np.float32).reshape(-1),
                       anchor=str(s["anchor"]), strength=float(s["strength"]), loosen=float(s["loosen"]))
-    if name != "variant" or not (folder / IMAGE_FILE).exists():
+    if name != "variant" or not space_path(folder, IMAGE_FILE).exists():
         return space
-    i = np.load(folder / IMAGE_FILE, allow_pickle=False)
+    i = np.load(space_path(folder, IMAGE_FILE), allow_pickle=False)
     return replace(space, encode=i["encode"].reshape(COORDS, -1), bias=i["bias"])
 
 
@@ -557,7 +565,7 @@ def parse_codes(values: Sequence[str]) -> list[tuple[int, float]]:
 def main() -> None:
     """Render one prompt under a code, a blend of codes, or a picture's style (needs about 40 gb of vram)."""
     ap = argparse.ArgumentParser(description=main.__doc__)
-    ap.add_argument("--space", type=Path, required=True, help="folder with the chameleon_sref_*.npz files")
+    ap.add_argument("--space", type=Path, required=True, help="folder with the krea2_sref_*.npz files")
     source = ap.add_mutually_exclusive_group(required=True)
     source.add_argument("--sref", nargs="+", help="integer code, or several code:weight to blend")
     source.add_argument("--sref-image", type=Path)

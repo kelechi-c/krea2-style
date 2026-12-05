@@ -238,7 +238,7 @@ def run() -> None:
 
     refs = {r["style"]: rgb(IN / "refs" / f"{r['style']}.png") for r in spec["refs"]}
     variant, default = ks.load_space(SPACE, "variant"), ks.load_space(SPACE, "default")
-    if variant.encode is None or not (SPACE / ks.DEFAULT_FILE).exists():
+    if variant.encode is None or not ks.space_path(SPACE, ks.DEFAULT_FILE).exists():
         raise RuntimeError("space files missing")
     gpu = torch.cuda.get_device_properties(0)
     config: Row = dict(
@@ -248,7 +248,7 @@ def run() -> None:
         guidance_scale=0.0, sw=SW, loosen=dict(variant=variant.loosen, default=default.loosen),
         calibrated_strength=dict(variant=variant.strength, default=default.strength),
         picture_read="256x384 lanczos (non-square references are squashed), variant space",
-        spaces_sha256={n: sha256((SPACE / n).read_bytes()).hexdigest()
+        spaces_sha256={n: sha256(ks.space_path(SPACE, n).read_bytes()).hexdigest()
                        for n in (ks.SPACE_FILE, ks.IMAGE_FILE, ks.DEFAULT_FILE)},
         script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
         module_sha256=sha256(Path(ks.__file__).read_bytes()).hexdigest(),

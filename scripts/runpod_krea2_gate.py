@@ -116,7 +116,7 @@ def run() -> None:
         processor_revision=sh.PROCESSOR_REV, dtype="bf16", stats_dtype="fp32, tf32 off in the judges",
         resolution=sh.SIZE, steps=sh.STEPS, guidance_scale=0.0, sw=SW, arms=ARMS, codes=CODES, styles=STYLES,
         prompts=b.PROMPTS, cases=spec,
-        spaces_sha256={n: sha256((sh.SPACE / n).read_bytes()).hexdigest()
+        spaces_sha256={n: sha256(ks.space_path(sh.SPACE, n).read_bytes()).hexdigest()
                        for n in (ks.SPACE_FILE, ks.IMAGE_FILE, ks.DEFAULT_FILE)},
         script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
         module_sha256=sha256(Path(ks.__file__).read_bytes()).hexdigest(),
