@@ -1,0 +1,95 @@
+{
+  "methods": {
+    "none": "no style (turbo)",
+    "lyra": "lyra",
+    "ostris": "ostris",
+    "v1": "sref v1",
+    "v2": "sref v2 (baseline)"
+  },
+  "scores": {
+    "none": {
+      "all12": {
+        "csd": 0.05948905289794008,
+        "dino": 0.035011019480104245,
+        "clip_t": 0.2994044745961825,
+        "n": 12
+      },
+      "non_probe8": {
+        "csd": 0.0640260570216924,
+        "dino": 0.03444312477950007,
+        "clip_t": 0.3005981482565403,
+        "n": 8
+      }
+    },
+    "lyra": {
+      "all12": {
+        "csd": 0.29136953751246136,
+        "dino": 0.06841947324573994,
+        "clip_t": 0.28589848056435585,
+        "n": 12
+      },
+      "non_probe8": {
+        "csd": 0.2656092084944248,
+        "dino": 0.06806040508672595,
+        "clip_t": 0.28854952193796635,
+        "n": 8
+      }
+    },
+    "ostris": {
+      "all12": {
+        "csd": 0.6048083333333334,
+        "dino": 0.09369999999999999,
+        "clip_t": 0.22955,
+        "n": 12
+      },
+      "non_probe8": {
+        "csd": 0.6121125000000001,
+        "dino": 0.09834999999999999,
+        "clip_t": 0.2351875,
+        "n": 8
+      }
+    },
+    "v1": {
+      "all12": {
+        "csd": 0.3386755399405956,
+        "dino": 0.05435323156416416,
+        "clip_t": 0.2696486214796702,
+        "n": 12
+      },
+      "non_probe8": {
+        "csd": 0.3078338820487261,
+        "dino": 0.06186652276664972,
+        "clip_t": 0.27590933442115784,
+        "n": 8
+      }
+    },
+    "v2": {
+      "all12": {
+        "csd": 0.3763861196736495,
+        "dino": 0.0568037525129815,
+        "clip_t": 0.2672753532727559,
+        "n": 12
+      },
+      "non_probe8": {
+        "csd": 0.3453147504478693,
+        "dino": 0.057921093655750155,
+        "clip_t": 0.2766071632504463,
+        "n": 8
+      }
+    }
+  },
+  "probe_styles": [
+    "s04_h3_sunlit_storybook_gouache",
+    "s10_illuminated_vellum_miniature",
+    "s17_swiss_international_poster",
+    "s25_sumi_e_zen_ink_wash"
+  ],
+  "latency_s_a100": {
+    "lyra": 3.07,
+    "ostris": 6.67,
+    "v1": 3.48,
+    "v2": 3.42,
+    "none": 2.98
+  },
+  "note": "csd up = style match, dino down = copying, clip-t up = prompt match; ostris scored in runs/krea2_v4_on_turbo"
+}
