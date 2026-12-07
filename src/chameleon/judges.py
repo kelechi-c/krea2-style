@@ -78,7 +78,7 @@ class Judges:
         return AutoModel.from_pretrained("facebook/dinov2-base").to(self.dev).eval()
 
     @torch.no_grad()
-    def embed(self, name: tp.Literal["oneig", "csd", "clip", "dino"], ims: list[Image.Image], bs: int = 32) -> torch.Tensor:
+    def embed(self, name: tp.Literal["oneig", "csd", "clip", "dino", "dino_gram"], ims: list[Image.Image], bs: int = 32) -> torch.Tensor:
         """(n, d) normalised image embeddings."""
         out = []
         for i in range(0, len(ims), bs):
@@ -91,6 +91,11 @@ class Judges:
             elif name == "clip":
                 e = _tensor(self._get("clip")[0].get_image_features(
                     pixel_values=_prep(chunk, 224, CLIP_MEAN, CLIP_STD).to(self.dev)))
+            elif name == "dino_gram":
+                patches = self._get("dino")(
+                    pixel_values=_prep(chunk, 224, (0.485, 0.456, 0.406), (0.229, 0.224, 0.225)).to(self.dev)
+                ).last_hidden_state[:, 1:].float()
+                e = torch.cat([patches.mean(dim=1), patches.std(dim=1)], dim=-1)
             else:
                 e = self._get("dino")(pixel_values=_prep(chunk, 224, (0.485, 0.456, 0.406), (0.229, 0.224, 0.225))
                                       .to(self.dev)).last_hidden_state[:, 0]
