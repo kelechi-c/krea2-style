@@ -12,6 +12,9 @@ stages (each reads / writes the public hf repos, so a fresh pod resumes where th
   train      gpu: lora r32 / a32 on 28 dit blocks + text_fusion, resumes from krea2-style-lora/v5_turbo/ckpt
   eval       gpu: locked-12 (512 and 384 ref) + 20 showcase at 8 steps; fp32 csd / dino / clip-t vs ostris
   sref       gpu: 64-d default + fisher spaces with the v5 lora attached -> krea2-style-lora/v5_turbo/sref/
+
+`--train-repo krea/Krea-2-Raw` (v7) trains the same lora on the undistilled raw dit instead of turbo: same architecture,
+vae, text encoder and cache; the training times then follow raw's own dynamic time shift (see `calculate_shift`).
 """
 from __future__ import annotations
 
@@ -44,6 +47,7 @@ LORA_REPO, LORA_DIR = "tensorkelechi/krea2-style-lora", "v5_turbo"
 ADAPTER_FILE = "krea2_style_lora_v5.safetensors"  # `--run-prefix` / `--adapter-name` repoint these (default = v5)
 TURBO, TURBO_REV = "krea/Krea-2-Turbo", "98e0fe118d17c9e3547fbb2e25acdbae2cadf7c7"
 RAW, RAW_REV = "krea/Krea-2-Raw", "6b0ece7fffb640c5e3bcbe0a7f10f66b8e60a603"
+REVISIONS = {TURBO: TURBO_REV, RAW: RAW_REV}
 PROCESSOR, PROCESSOR_REV = "Qwen/Qwen3-VL-4B-Instruct", "ebb281ec70b05090aa6165b016eac8ec08e71b17"
 TRIGGER = "Krea Style Reference, Use <Picture 1> as the exact style reference.\n"
 TAPS = tuple(range(2, 36, 3))
@@ -110,6 +114,8 @@ class Config:
     ref_sizes: tuple[int, ...] = (384, 512)
     pairs_per_style: int = 6
     t_shift_mu: float = 1.15  # turbo's fixed inference time shift, applied to the sampled training times
+    train_repo: str = TURBO  # frozen dit the lora is trained on (turbo, or the undistilled raw)
+    dynamic_shift: bool = False  # raw's per-resolution shift (calculate_shift of the target tokens) instead of t_shift_mu
     save_every: int = 250
     inference_steps: int = 8
     resolution: int = 768
@@ -417,6 +423,17 @@ def lr_at(step: int, cfg: Config) -> float:
     return cfg.lr_final + (cfg.lr - cfg.lr_final) * (1 + cos(pi * progress)) / 2
 
 
+def calculate_shift(tokens: int, base_len: int = 256, max_len: int = 6400, base: float = 0.5, top: float = 1.15) -> float:
+    """Raw's time-shift mu: linear in the image token count (same formula as the vendored pipeline's calculate_shift)."""
+    slope = (top - base) / (max_len - base_len)
+    return tokens * slope + base - slope * base_len
+
+
+def train_mu(cfg: Config, grid: tuple[int, int]) -> float:
+    """Shift of one training sample: raw's dynamic value for its target grid, or turbo's fixed one."""
+    return calculate_shift(grid[0] * grid[1]) if cfg.dynamic_shift else cfg.t_shift_mu
+
+
 def shift_time(t: float, mu: float) -> float:
     """Turbo's exponential time shift e^mu t / (e^mu t + 1 - t)."""
     return exp(mu) * t / (exp(mu) * t + 1 - t)
@@ -496,10 +513,12 @@ def lora_tensors(lora: LoRA, dtype: Any) -> dict[str, Any]:
 
 def metadata(cfg: Config, step: int, m_sha: str) -> dict[str, str]:
     """Safetensors header of an exported adapter."""
-    return dict(format="pt", base_model=TURBO, base_revision=TURBO_REV, rank=str(cfg.rank), alpha=str(cfg.alpha),
+    raw = cfg.train_repo == RAW
+    return dict(format="pt", base_model=cfg.train_repo, base_revision=REVISIONS[cfg.train_repo], rank=str(cfg.rank), alpha=str(cfg.alpha),
                 reference_attention="two-way joint, ref tokens at t=0", reference_resolutions=",".join(map(str, cfg.ref_sizes)),
                 optimizer_step=str(step), manifest_sha256=m_sha, vision_taps=",".join(map(str, TAPS)),
-                trigger=TRIGGER.rstrip(), dtype="bf16", guidance="0", inference_steps=str(cfg.inference_steps))
+                trigger=TRIGGER.rstrip(), dtype="bf16", guidance="none (cfg 3.5 at inference)" if raw else "0",
+                inference_steps="28" if raw else str(cfg.inference_steps), time_shift="dynamic" if cfg.dynamic_shift else str(cfg.t_shift_mu))
 
 
 # ---- hub i/o -----------------------------------------------------------------------------------------------------
@@ -558,17 +577,26 @@ def fetch_images(images: Sequence[Img]) -> dict[str, Path]:
     return {i.id: p for i, p in zip(images, paths, strict=True)}
 
 
-def fetch_models(dit: bool) -> Path:
-    """Pinned turbo (scheduler, optional transformer) plus the raw text encoder / tokenizer / vae it shares."""
+def fetch_models(dit: bool, repo: str = TURBO) -> Path:
+    """Pinned turbo (scheduler, and its transformer when `repo` is turbo) plus the raw text encoder / tokenizer / vae it
+    shares (and raw's transformer when `repo` is raw; find it with `dit_root`)."""
     from huggingface_hub import snapshot_download
 
-    turbo = Path(snapshot_download(TURBO, revision=TURBO_REV,
-                                   allow_patterns=["model_index.json", "scheduler/*", *(["transformer/*"] if dit else [])]))
-    raw = Path(snapshot_download(RAW, revision=RAW_REV, allow_patterns=["text_encoder/*", "tokenizer/*", "vae/*"]))
+    turbo = Path(snapshot_download(TURBO, revision=TURBO_REV, allow_patterns=[
+        "model_index.json", "scheduler/*", *(["transformer/*"] if dit and repo == TURBO else [])]))
+    raw = Path(snapshot_download(RAW, revision=RAW_REV, allow_patterns=[
+        "text_encoder/*", "tokenizer/*", "vae/*", *(["transformer/*"] if dit and repo == RAW else [])]))
     for name in ("text_encoder", "tokenizer", "vae"):
         if not (turbo / name).exists():
             (turbo / name).symlink_to(raw / name, target_is_directory=True)
     return turbo
+
+
+def dit_root(turbo: Path, repo: str) -> Path:
+    """The pinned snapshot folder that holds `transformer/` of the training base (after `fetch_models(True, repo)`)."""
+    from huggingface_hub import snapshot_download
+
+    return turbo if repo == TURBO else Path(snapshot_download(RAW, revision=RAW_REV, allow_patterns=["transformer/*"]))
 
 
 def processor_dir() -> str:
@@ -618,7 +646,7 @@ def load_pipe(turbo: Path, text: bool) -> Any:
 
 
 def load_dit(turbo: Path) -> Any:
-    """The frozen bf16 turbo transformer on cuda."""
+    """The frozen bf16 transformer under `turbo / transformer` on cuda (turbo's, or raw's through `dit_root`)."""
     import torch
     from ostris_krea2_edit_pipeline import Krea2Transformer2DModel
 
@@ -888,7 +916,7 @@ def train_step(env: Env, optimizer: Any, batch: Sequence[Sample], taps: list[Any
         entry = cache[s.pair.target]
         clean = entry["tgt"][None].cuda(non_blocking=True)
         ref = None if s.mode == NOREF else cache[s.pair.ref][f"r{s.ref_size}"][None].cuda(non_blocking=True)
-        t = shift_time(torch.randn(1, device="cuda", generator=rng).sigmoid(), cfg.t_shift_mu)
+        t = shift_time(torch.randn(1, device="cuda", generator=rng).sigmoid(), train_mu(cfg, grid_of(*entry["hw"])))
         noise = torch.randn(clean.shape, device="cuda", generator=rng)
         x = torch.lerp(clean.float(), noise, t[:, None, None]).to(torch.bfloat16)
         pred = forward(env, x, t.to(torch.bfloat16), text, ref, s.ref_size, grid_of(*entry["hw"]))
@@ -919,12 +947,12 @@ def train_step(env: Env, optimizer: Any, batch: Sequence[Sample], taps: list[Any
 
 
 def setup(cfg: Config) -> Env:
-    """Pinned turbo pipeline with the text encoder resident, the frozen dit and the hooked lora."""
+    """Pinned turbo pipeline with the text encoder resident, the frozen training dit (turbo or raw) and the hooked lora."""
     import torch
 
-    turbo = fetch_models(dit=True)
+    turbo = fetch_models(dit=True, repo=cfg.train_repo)
     pipe = load_pipe(turbo, text=True)
-    net = load_dit(turbo)
+    net = load_dit(dit_root(turbo, cfg.train_repo))
     pipe.transformer = net
     if cfg.grad_ckpt:
         net.enable_gradient_checkpointing()
@@ -1020,7 +1048,8 @@ def train_stage(args: argparse.Namespace) -> None:
     import torch
 
     cfg = Config(pairs_per_style=args.pairs_per_style, steps=args.steps, grad_ckpt=args.grad_ckpt, compile=args.compile,
-                 adain_weight=args.adain_weight, adain_t_max=args.adain_t_max)
+                 adain_weight=args.adain_weight, adain_t_max=args.adain_t_max, train_repo=args.train_repo,
+                 dynamic_shift={"auto": args.train_repo == RAW, "dynamic": True, "fixed": False}[args.t_shift])
     api, out = hub_api(), args.work / "train"
     if not args.force and hub_has(api, LORA_REPO, "model", f"{LORA_DIR}/{ADAPTER_FILE}"):
         say("final adapter already on the hub, nothing to train")
@@ -1034,7 +1063,8 @@ def train_stage(args: argparse.Namespace) -> None:
     env = setup(cfg)
     optimizer = torch.optim.AdamW(env.lora.params(), lr=cfg.lr, weight_decay=cfg.weight_decay, fused=True)
     write(out / "config.json", dict(
-        training=asdict(cfg), base=TURBO, base_revision=TURBO_REV, raw_revision_encoder_vae=RAW_REV,
+        training=asdict(cfg), base=cfg.train_repo, base_revision=REVISIONS[cfg.train_repo], raw_revision_encoder_vae=RAW_REV,
+        guidance="none: neither transformer config has a guidance embedding; raw uses true cfg at inference only",
         dataset_revisions=dict(krea=DATA_REV, krea_old=OLD_DATA_REV, k1=K1_REV), trigger=TRIGGER,
         manifest=summarize(m), lora_modules=len(env.lora.names), lora_params=sum(p.numel() for p in env.lora.params()),
         lora_key_layout="transformer.<module>.lora_A.weight / lora_B.weight, rank == alpha (scale 1), bf16",
@@ -1315,6 +1345,9 @@ def main() -> None:
     ap.add_argument("--steps", type=int, default=Config.steps)
     ap.add_argument("--grad-ckpt", action="store_true", help="gradient checkpointing (off by default on a 141 gb gpu)")
     ap.add_argument("--compile", action="store_true", help="torch.compile the dit (untested with varying grids)")
+    ap.add_argument("--train-repo", default=TURBO, choices=(TURBO, RAW), help="train: frozen dit to train on (default turbo)")
+    ap.add_argument("--t-shift", default="auto", choices=("auto", "dynamic", "fixed"),
+                    help="train: time shift of the sampled times; auto = raw's dynamic shift on raw, mu 1.15 on turbo")
     ap.add_argument("--run-prefix", default=LORA_DIR, help="hub folder of the run under krea2-style-lora (default v5_turbo)")
     ap.add_argument("--adapter-name", default=ADAPTER_FILE, help="final adapter file name inside the run folder")
     ap.add_argument("--adain-weight", type=float, default=Config.adain_weight, help="train: latent adain loss weight (0 = off)")
