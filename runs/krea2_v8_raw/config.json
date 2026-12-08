@@ -1,0 +1,551 @@
+{
+  "training": {
+    "seed": 12081209,
+    "steps": 800,
+    "min_steps": 300,
+    "round_to": 50,
+    "eff_batch": 8,
+    "lr": 0.0001,
+    "lr_final": 1e-05,
+    "warmup": 40,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "rank": 32,
+    "alpha": 32,
+    "adain_weight": 0.0,
+    "ref_px": 512,
+    "ref_scale": [
+      0.85,
+      1.0
+    ],
+    "empty_caption_dropout": 0.1,
+    "ref_dropout": 0.15,
+    "logit_mean": 0.15,
+    "logit_std": 1.0,
+    "tiers": [
+      768,
+      640,
+      512
+    ],
+    "mj_copies": 1,
+    "save_every": 150,
+    "measure_at": 10,
+    "speed_margin": 1.05,
+    "final_reserve_s": 90.0,
+    "train_repo": "krea/Krea-2-Raw",
+    "dynamic_shift": true,
+    "t_shift_mu": 1.15,
+    "ref_sizes": [
+      512
+    ],
+    "inference_steps": 28,
+    "grad_ckpt": false,
+    "compile": false
+  },
+  "base": "krea/Krea-2-Raw",
+  "base_revision": "6b0ece7fffb640c5e3bcbe0a7f10f66b8e60a603",
+  "trigger": "Krea Style Reference, Use <Picture 1> as the exact style reference.\n",
+  "adain": "off",
+  "data": {
+    "manifest": "tensorkelechi/chameleon-krea2-cache/qwen_v5/dataset/manifest.json",
+    "manifest_sha256": "36a7f2fec282c52b6cdefa74cb62ce5b19194759a433062dedc154ec28dcedc5",
+    "gates": "tensorkelechi/chameleon-private-eval/qwen_v5_train/gates.json",
+    "composition": {
+      "pairs": 786,
+      "units": 407,
+      "by_source": {
+        "comix": 109,
+        "k1": 332,
+        "mj": 84,
+        "moodboard": 138,
+        "oldbook": 47,
+        "wikiart": 76
+      },
+      "sampled_share_by_source": {
+        "comix": 0.1465,
+        "k1": 0.4462,
+        "mj": 0.0565,
+        "moodboard": 0.1855,
+        "oldbook": 0.0632,
+        "wikiart": 0.1022
+      },
+      "buckets": {
+        "768x768": 355,
+        "352x512": 130,
+        "320x480": 84,
+        "512x512": 35,
+        "672x896": 34,
+        "704x832": 27,
+        "832x704": 25,
+        "640x928": 22,
+        "896x672": 15,
+        "544x480": 15,
+        "928x640": 9,
+        "640x960": 8,
+        "768x512": 5,
+        "576x1024": 4,
+        "480x544": 4,
+        "736x544": 3,
+        "544x736": 2,
+        "864x480": 2,
+        "1024x576": 2,
+        "1088x544": 1,
+        "512x1184": 1,
+        "544x1088": 1,
+        "576x704": 1,
+        "640x416": 1
+      }
+    }
+  },
+  "time_sampling": "sigmoid(n(0.15, 1)) then exp shift with mu = calculate_shift(target tokens), 0.5 at 256 to 1.15 at 6400",
+  "t_per_bucket": {
+    "768x768": {
+      "pairs": 355,
+      "mu": 0.717,
+      "deciles": [
+        0.396,
+        0.505,
+        0.584,
+        0.649,
+        0.704,
+        0.754,
+        0.801,
+        0.847,
+        0.895
+      ],
+      "above_065": 0.598,
+      "below_035": 0.07
+    },
+    "352x512": {
+      "pairs": 130,
+      "mu": 0.547,
+      "deciles": [
+        0.357,
+        0.462,
+        0.543,
+        0.609,
+        0.668,
+        0.721,
+        0.773,
+        0.823,
+        0.878
+      ],
+      "above_065": 0.531,
+      "below_035": 0.095
+    },
+    "320x480": {
+      "pairs": 84,
+      "mu": 0.536,
+      "deciles": [
+        0.354,
+        0.46,
+        0.54,
+        0.606,
+        0.665,
+        0.719,
+        0.771,
+        0.822,
+        0.877
+      ],
+      "above_065": 0.527,
+      "below_035": 0.097
+    },
+    "512x512": {
+      "pairs": 35,
+      "mu": 0.581,
+      "deciles": [
+        0.365,
+        0.471,
+        0.551,
+        0.617,
+        0.675,
+        0.728,
+        0.779,
+        0.828,
+        0.881
+      ],
+      "above_065": 0.544,
+      "below_035": 0.089
+    },
+    "672x896": {
+      "pairs": 34,
+      "mu": 0.722,
+      "deciles": [
+        0.398,
+        0.506,
+        0.585,
+        0.65,
+        0.705,
+        0.755,
+        0.802,
+        0.847,
+        0.895
+      ],
+      "above_065": 0.599,
+      "below_035": 0.069
+    },
+    "704x832": {
+      "pairs": 27,
+      "mu": 0.715,
+      "deciles": [
+        0.396,
+        0.504,
+        0.584,
+        0.648,
+        0.704,
+        0.754,
+        0.801,
+        0.846,
+        0.895
+      ],
+      "above_065": 0.597,
+      "below_035": 0.07
+    },
+    "832x704": {
+      "pairs": 25,
+      "mu": 0.715,
+      "deciles": [
+        0.396,
+        0.504,
+        0.584,
+        0.648,
+        0.704,
+        0.754,
+        0.801,
+        0.846,
+        0.895
+      ],
+      "above_065": 0.597,
+      "below_035": 0.07
+    },
+    "640x928": {
+      "pairs": 22,
+      "mu": 0.718,
+      "deciles": [
+        0.397,
+        0.505,
+        0.585,
+        0.649,
+        0.704,
+        0.755,
+        0.802,
+        0.847,
+        0.895
+      ],
+      "above_065": 0.598,
+      "below_035": 0.069
+    },
+    "896x672": {
+      "pairs": 15,
+      "mu": 0.722,
+      "deciles": [
+        0.398,
+        0.506,
+        0.585,
+        0.65,
+        0.705,
+        0.755,
+        0.802,
+        0.847,
+        0.895
+      ],
+      "above_065": 0.599,
+      "below_035": 0.069
+    },
+    "544x480": {
+      "pairs": 15,
+      "mu": 0.581,
+      "deciles": [
+        0.364,
+        0.471,
+        0.551,
+        0.617,
+        0.675,
+        0.728,
+        0.779,
+        0.828,
+        0.881
+      ],
+      "above_065": 0.544,
+      "below_035": 0.09
+    },
+    "928x640": {
+      "pairs": 9,
+      "mu": 0.718,
+      "deciles": [
+        0.397,
+        0.505,
+        0.585,
+        0.649,
+        0.704,
+        0.755,
+        0.802,
+        0.847,
+        0.895
+      ],
+      "above_065": 0.598,
+      "below_035": 0.069
+    },
+    "640x960": {
+      "pairs": 8,
+      "mu": 0.727,
+      "deciles": [
+        0.399,
+        0.507,
+        0.587,
+        0.651,
+        0.706,
+        0.756,
+        0.803,
+        0.848,
+        0.896
+      ],
+      "above_065": 0.601,
+      "below_035": 0.068
+    },
+    "768x512": {
+      "pairs": 5,
+      "mu": 0.635,
+      "deciles": [
+        0.377,
+        0.484,
+        0.564,
+        0.63,
+        0.687,
+        0.739,
+        0.788,
+        0.836,
+        0.887
+      ],
+      "above_065": 0.566,
+      "below_035": 0.081
+    },
+    "576x1024": {
+      "pairs": 4,
+      "mu": 0.717,
+      "deciles": [
+        0.396,
+        0.505,
+        0.584,
+        0.649,
+        0.704,
+        0.754,
+        0.801,
+        0.847,
+        0.895
+      ],
+      "above_065": 0.598,
+      "below_035": 0.07
+    },
+    "480x544": {
+      "pairs": 4,
+      "mu": 0.581,
+      "deciles": [
+        0.364,
+        0.471,
+        0.551,
+        0.617,
+        0.675,
+        0.728,
+        0.779,
+        0.828,
+        0.881
+      ],
+      "above_065": 0.544,
+      "below_035": 0.09
+    },
+    "736x544": {
+      "pairs": 3,
+      "mu": 0.638,
+      "deciles": [
+        0.378,
+        0.485,
+        0.565,
+        0.63,
+        0.687,
+        0.739,
+        0.789,
+        0.836,
+        0.887
+      ],
+      "above_065": 0.568,
+      "below_035": 0.081
+    },
+    "544x736": {
+      "pairs": 2,
+      "mu": 0.638,
+      "deciles": [
+        0.378,
+        0.485,
+        0.565,
+        0.63,
+        0.687,
+        0.739,
+        0.789,
+        0.836,
+        0.887
+      ],
+      "above_065": 0.568,
+      "below_035": 0.081
+    },
+    "864x480": {
+      "pairs": 2,
+      "mu": 0.644,
+      "deciles": [
+        0.379,
+        0.487,
+        0.567,
+        0.632,
+        0.689,
+        0.741,
+        0.79,
+        0.837,
+        0.888
+      ],
+      "above_065": 0.57,
+      "below_035": 0.08
+    },
+    "1024x576": {
+      "pairs": 2,
+      "mu": 0.717,
+      "deciles": [
+        0.396,
+        0.505,
+        0.584,
+        0.649,
+        0.704,
+        0.754,
+        0.801,
+        0.847,
+        0.895
+      ],
+      "above_065": 0.598,
+      "below_035": 0.07
+    },
+    "1088x544": {
+      "pairs": 1,
+      "mu": 0.718,
+      "deciles": [
+        0.397,
+        0.505,
+        0.584,
+        0.649,
+        0.704,
+        0.754,
+        0.801,
+        0.847,
+        0.895
+      ],
+      "above_065": 0.598,
+      "below_035": 0.069
+    },
+    "512x1184": {
+      "pairs": 1,
+      "mu": 0.723,
+      "deciles": [
+        0.398,
+        0.506,
+        0.586,
+        0.65,
+        0.705,
+        0.755,
+        0.802,
+        0.847,
+        0.896
+      ],
+      "above_065": 0.6,
+      "below_035": 0.069
+    },
+    "544x1088": {
+      "pairs": 1,
+      "mu": 0.718,
+      "deciles": [
+        0.397,
+        0.505,
+        0.584,
+        0.649,
+        0.704,
+        0.754,
+        0.801,
+        0.847,
+        0.895
+      ],
+      "above_065": 0.598,
+      "below_035": 0.069
+    },
+    "576x704": {
+      "pairs": 1,
+      "mu": 0.64,
+      "deciles": [
+        0.378,
+        0.486,
+        0.566,
+        0.631,
+        0.688,
+        0.74,
+        0.789,
+        0.836,
+        0.887
+      ],
+      "above_065": 0.568,
+      "below_035": 0.08
+    },
+    "640x416": {
+      "pairs": 1,
+      "mu": 0.583,
+      "deciles": [
+        0.365,
+        0.471,
+        0.551,
+        0.617,
+        0.675,
+        0.729,
+        0.779,
+        0.828,
+        0.882
+      ],
+      "above_065": 0.545,
+      "below_035": 0.089
+    }
+  },
+  "preflight": {
+    "bucket": "640x960",
+    "loss": 0.17396436631679535,
+    "peak_gib": 63.73,
+    "seconds": 4.0,
+    "zero_lora_relative_gap": 0.0,
+    "reference_relative_effect": 0.12671244144439697,
+    "grad_norms": {
+      "transformer_blocks.0.attn.to_q": 0.005318704526871443,
+      "transformer_blocks.27.attn.to_q": 0.0011739045148715377,
+      "text_fusion.layerwise_blocks.0.attn.to_q": 0.0017591849900782108
+    }
+  },
+  "lora_modules": 256,
+  "lora_params": 114262016,
+  "lora_key_layout": "transformer.<module>.lora_A.weight / lora_B.weight, rank == alpha (scale 1), bf16",
+  "reference": "512 px square, shrink 0.85-1.0 + border pad + flip; qwen3-vl and vae see the same augmented pixels",
+  "hub": "tensorkelechi/chameleon-private-eval/krea2_v8_raw",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "packages": {
+    "torch": "2.9.1+cu128",
+    "diffusers": "0.41.0.dev0",
+    "transformers": "5.24.1",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0",
+    "huggingface_hub": "1.33.0"
+  },
+  "script_sha256": "088ff6bd0f911e2bde38577975a9bcebe52c4adcda2a0d929a84084840456205",
+  "train_end_min_after_job_creation": 48.0,
+  "argv": [
+    "/workspace/code/krea2_v8_raw/code/krea2_v8_raw_train.py",
+    "--work",
+    "/workspace/krea2_v8_raw",
+    "--train-end-min",
+    "48"
+  ],
+  "wandb": "https://forge.coreweave.com/wandb/tensor_airl/chameleon/runs/krea2_v8_raw_36a7f2fec2",
+  "total_steps": 450,
+  "measured_s_per_step": 4.469,
+  "seconds_to_deadline_at_measure": 2176
+}

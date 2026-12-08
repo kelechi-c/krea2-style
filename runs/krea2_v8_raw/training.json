@@ -1,0 +1,12 @@
+{
+  "steps": 450,
+  "planned_steps": 450,
+  "train_wall_s": 1940.1,
+  "s_per_step": 4.311,
+  "peak_gib": 78.39,
+  "final_100_loss": 0.10257,
+  "ref_dropped_samples": 514,
+  "empty_caption_samples": 364,
+  "wandb": "https://forge.coreweave.com/wandb/tensor_airl/chameleon/runs/krea2_v8_raw_36a7f2fec2",
+  "minutes_since_job_creation": 43.3
+}
