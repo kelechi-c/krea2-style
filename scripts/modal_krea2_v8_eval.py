@@ -6,7 +6,8 @@ captions and seeds; v7's renders are reused from the hub) and the 13 new handpic
 the qwen v5 showcase at seed 1234. five judges (csd, oneig, dino_gram, dino leakage, clip-t) in fp32.
 
 every render is committed to the modal volume as it is made and each arm is pushed to the private repo, so a rerun skips
-what exists. estimate: 102 renders on one l40s, ~50 min, ~$2.0 (--skip-v7: 76 renders, ~$1.5).
+what exists. estimate, from v7's 13.1 s per render on an h200 taken as 20-28 s on an l40s at ~$2.4 / h: 102 renders,
+40-58 min, $1.6-2.3 (--skip-v7: 76 renders, $1.3-1.8). hard ceiling GPU_MAX_S = 90 min, ~$3.6. gpu path not yet run.
 
     modal run scripts/modal_krea2_v8_eval.py            # stage weights on cpu, then render + score on one l40s
     modal run scripts/modal_krea2_v8_eval.py --skip-v7
@@ -111,6 +112,17 @@ def checkpoints(files: list[str]) -> tuple[str, str, int, int]:
     return final, f"{RUN}/ckpt/step_{mid:04d}.safetensors", mid, last
 
 
+def activate(pipe: Any, adapter: Path, name: str) -> None:
+    """Load one adapter and require it to be the only active one (an inactive adapter would render plain raw)."""
+    import krea2_turbo_lora_v5 as v5
+
+    v5.attach_adapter(pipe, adapter, name=name)
+    pipe.set_adapters(name)
+    pipe.transformer.enable_adapters()
+    if list(pipe.transformer.active_adapters()) != [name] or list(pipe.transformer.peft_config) != [name]:
+        raise RuntimeError(f"expected only {name} active, got {pipe.transformer.active_adapters()}")
+
+
 @app.function(image=image, cpu=4, memory=16384, volumes={"/cache": volume}, secrets=local_secret(), timeout=2400)
 def stage() -> None:
     """Download the base weights, judges' backbones and adapters into the volume on cpu."""
@@ -193,8 +205,7 @@ def evaluate(new_refs: dict[str, bytes], skip_v7: bool) -> dict[str, bytes]:
         for arm, (repo, kind, file) in arms.items():
             if not todo[arm]:
                 continue
-            v5.attach_adapter(pipe, Path(hf_hub_download(repo, file, repo_type=kind)), name=arm)
-            pipe.transformer.enable_adapters()
+            activate(pipe, Path(hf_hub_download(repo, file, repo_type=kind)), arm)
             with torch.inference_mode():
                 for n, r in enumerate(todo[arm]):
                     ref = ImageOps.fit(refs[r["style"]], (REF_PX, REF_PX), Image.Resampling.LANCZOS)
